@@ -1,0 +1,32 @@
+$open_sans_path : "../font/open_sans" !default;
+
+//
+//  Self-hosted Open Sans
+//  - Keep the theme on local Open Sans assets instead of a third-party CDN.
+//  - Use modern web font formats first and avoid legacy browser formats.
+//  - Use font-display: swap so text stays readable while fonts load.
+//
+@mixin open-sans-font-face( $file, $weight, $style, $local_name_1, $local_name_2 ) {
+
+    @font-face {
+        font-family: 'Open Sans';
+        src: local( '#{$local_name_1}' ),
+             local( '#{$local_name_2}' ),
+             url( '#{$open_sans_path}/#{$file}.woff2' ) format( 'woff2' ),
+             url( '#{$open_sans_path}/#{$file}.woff' ) format( 'woff' );
+        font-weight: $weight;
+        font-style: $style;
+        font-display: swap;
+    }
+}
+
+@include open-sans-font-face( 'opensanslight', 300, normal, 'Open Sans Light', 'OpenSans-Light' );
+@include open-sans-font-face( 'opensanslightitalic', 300, italic, 'Open Sans Light Italic', 'OpenSansLight-Italic' );
+@include open-sans-font-face( 'opensans', 400, normal, 'Open Sans', 'OpenSans' );
+@include open-sans-font-face( 'opensansitalic', 400, italic, 'Open Sans Italic', 'OpenSans-Italic' );
+@include open-sans-font-face( 'opensanssemibold', 600, normal, 'Open Sans Semibold', 'OpenSans-Semibold' );
+@include open-sans-font-face( 'opensanssemibolditalic', 600, italic, 'Open Sans Semibold Italic', 'OpenSans-SemiboldItalic' );
+@include open-sans-font-face( 'opensansbold', 700, normal, 'Open Sans Bold', 'OpenSans-Bold' );
+@include open-sans-font-face( 'opensansbolditalic', 700, italic, 'Open Sans Bold Italic', 'OpenSans-BoldItalic' );
+@include open-sans-font-face( 'opensansextrabold', 800, normal, 'Open Sans Extrabold', 'OpenSans-Extrabold' );
+@include open-sans-font-face( 'opensansextrabolditalic', 800, italic, 'Open Sans Extrabold Italic', 'OpenSans-ExtraboldItalic' );

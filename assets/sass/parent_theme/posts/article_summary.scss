@@ -1,0 +1,120 @@
+// Summary (as styled for a multiple blog post on index.php, archive.php, etc.)
+// - Summary title links route through the post-header exception tokens.
+article.summary {
+
+    display: flex;
+    margin: 0 0 ru( 1.5 );
+    min-width: 100%;
+
+    .thumb_wrap {
+        width: 22vw;
+        flex: 22vw 0 0;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+
+        @if $bp_article_summary_thumb_side == 'right' {
+
+            order: 1;
+            margin: 0 0 0 ru( 1 );
+
+        } @else {
+
+            margin: 0 ru( 1 ) 0 0;
+        }
+
+        img { width: 100%; }
+    }
+
+    .summary_wrap {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .summary_text {
+        flex: 1;
+    }
+
+    h2.summary_title,
+    h3.summary_title,
+    h4.summary_title,
+    h5.summary_title,
+    h6.summary_title {
+
+        font-weight: $bp_h_large_font_weight;
+        line-height: 1.25;
+        margin: 0 0 ru( 0.5 );
+
+        a,
+        a:visited { color: var( --bp-article-summary-heading-link-color ); }
+
+        a:hover,
+        a:focus,
+        a:active { color: var( --bp-article-summary-heading-link-hover-color ); }
+
+        &.has_post_type_label {
+            display: flow-root;
+        }
+    }
+
+    .summary_post_type_label {
+        font-size: 0.7rem;
+        letter-spacing: 0.04em;
+        line-height: 1.2;
+        margin-top: 0.2rem;
+        text-transform: uppercase;
+    }
+
+    // .post_meta { flex: 0; }
+
+    a.read_more,
+    a.read_more:visited { color: var( --bp-article-summary-read-more-link-color ); }
+
+    a.read_more:hover,
+    a.read_more:focus,
+    a.read_more:active { color: var( --bp-article-summary-read-more-link-hover-color ); }
+
+    /////////////////////////////////////////////////////////////////////
+
+    // TODO:; Over time dial these breakpoints in for images/article summary
+
+    // Large screen support for thumbs
+    @media( min-width: $bp_article_summary_breakpoint_1 ) {
+
+        .thumb_wrap {
+            width: 30%;
+            flex: 30% 0 0;
+        }
+    }
+
+    /////////////////////////////////////////////////////////////////////
+
+    // Arrange thumbs above post content
+    @media( max-width: $bp_article_summary_breakpoint_2 ) {
+
+        display: block;
+
+        .thumb_wrap {
+            width: 100%;
+            margin: 0 0 ru( 1 );
+            flex: none;
+            display: block;
+            justify-content: initial;
+            flex-direction: initial;
+
+            img {
+                max-height: 30vh;
+                width: 100% !important;
+                object-fit: contain;
+            }
+        }
+
+        .summary_wrap {
+            display: block;
+            flex-direction: initial;
+        }
+
+        .summary_text { flex: none; }
+    }
+}

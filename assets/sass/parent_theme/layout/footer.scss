@@ -1,0 +1,22 @@
+//
+//  Footer
+//
+footer {
+    flex: 0;
+    align-self: flex-end;
+    width: 100%;
+    background: var( --bp-footer-bg-color );
+    color: var( --bp-footer-text-color );
+    border-top: var( --bp-footer-border-top );
+    padding: $bp_footer_padding;
+    text-align: center;
+
+    small.bp_build { opacity: 0.5; }
+
+    a,
+    a:visited { color: var( --bp-footer-link-color ); }
+
+    a:hover,
+    a:focus,
+    a:active { color: var( --bp-footer-link-hover-color ); }
+}

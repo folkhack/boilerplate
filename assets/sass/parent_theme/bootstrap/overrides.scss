@@ -1,0 +1,239 @@
+:root {
+    --bs-border-width: #{$bp_border_width};
+}
+
+//
+//  Sync all BS5 collapsing animations to flyout sidebars.
+//  - Do not override display here; Bootstrap owns display during collapse state changes.
+//
+.collapsing {
+    -webkit-transition: $bp_transition_time;
+    transition: $bp_transition_time;
+}
+
+//
+//  Modify BS5 spacing to match theme rhythm unit
+//
+
+// 1/2 rhythm unit margin-bottom
+.display-1,
+.display-2,
+.display-3,
+.display-4,
+.display-5,
+.display-6,
+.figure-img,
+.card > .list-group {
+    margin: 0 0 ru( 0.5 );
+}
+
+// 1 rhythm unit margin-bottom
+.alert,
+.breadcrumb,
+.form-group,
+.list-group,
+.progress,
+.blockquote,
+.table-responsive {
+    margin: 0 0 ru();
+}
+
+// Remove margin from table within responsive wrapper
+.table-responsive > .table {
+    margin: 0;
+}
+
+
+// Keep Bootstrap and theme-owned borders on the same runtime color system.
+hr {
+    border-color: var( --bp-hr-border-color );
+    color: var( --bp-hr-border-color );
+    opacity: 1;
+}
+
+.table,
+.table > :not( caption ) > * > *,
+.alert,
+.btn,
+.card,
+.card-header,
+.card-footer,
+.dropdown-divider,
+.dropdown-menu,
+.form-control,
+.form-select,
+.input-group-text,
+.list-group-item,
+.modal-content,
+.modal-header,
+.modal-footer,
+.navbar-toggler,
+.offcanvas,
+.page-link,
+.popover,
+.toast {
+    border-color: var( --bp-theme-border-color );
+}
+
+.form-control,
+.form-select,
+.input-group-text,
+input,
+textarea,
+select,
+input:focus,
+textarea:focus,
+select:focus {
+    background-color: var( --bp-input-bg-color ) !important;
+    border-color: var( --bp-input-border-color );
+    color: var( --bp-input-color );
+}
+
+.form-control:disabled,
+.form-control[readonly],
+.form-select:disabled,
+input:disabled,
+textarea:disabled,
+select:disabled {
+    background-color: var( --bp-input-disabled-bg-color );
+    color: var( --bp-input-color );
+}
+
+.form-control::placeholder,
+input::placeholder,
+textarea::placeholder {
+    color: var( --bp-input-placeholder-color );
+    opacity: 1;
+}
+
+.table { color: var( --bp-body-color ); }
+
+//
+//  Navbar fixes
+//
+
+// Remove top/bottom padding from dropdown menus
+.dropdown-menu { padding: 0; }
+
+// Allow scrolling of sticky navbar
+// - From https://github.com/twbs/bootstrap/issues/23374#issuecomment-444465834
+.navbar.sticky-top {
+
+    @media( max-width: breakpoint-max( md ) ) {
+        overflow-y: auto;
+        max-height: 85vh;
+        align-items: start;
+    }
+}
+
+//
+//  Button font-weight fix
+//
+.btn { font-weight: $bp_btns_font_weight; }
+
+//
+//  Remove blue highlight from active field
+//  - Keeps the 1px outline border
+//
+input:hover,
+input:active,
+input:focus,
+textarea:hover,
+textarea:active,
+textarea:focus,
+button:focus,
+button:active,
+button:hover,
+select:focus,
+select:active,
+select:hover,
+label:focus,
+.btn:active,
+.btn.active {
+    box-shadow: none !important;
+}
+
+//
+//  Fix top margin in headings
+//
+.card-header,
+.modal-title { margin-top: 0; }
+
+.card-body,
+.card-header,
+.list-group-item {
+
+    h1:first-of-type, h2:first-of-type, h3:first-of-type,
+    h4:first-of-type, h5:first-of-type, h6:first-of-type,
+    .h1:first-of-type, .h2:first-of-type, .h3:first-of-type,
+    .h4:first-of-type, .h5:first-of-type, .h6:first-of-type {
+        margin-top: 0;
+    }
+}
+
+//
+//  Fix bottom margin on card list-groups
+//
+.card ul.list-group { margin-bottom: 0; }
+
+//
+//  Fix default top margin on check input fields
+//
+.form-check {
+    padding: 0;
+}
+
+.form-check-input {
+    margin: 0;
+    margin-right: ru( 0.25 );
+    position: static;
+}
+
+//
+//  Fix spinner within buttons
+//
+.btn {
+
+    .spinner-border-sm,
+    .spinner-grow-sm {
+        position: relative;
+        top: -.2rem;
+    }
+}
+
+//
+//  Fix position of dropdowns in right-aligned navbars
+//
+nav.navbar ul.navbar-nav.ms-auto .dropdown-menu.show {
+    right: 0;
+    left: auto;
+}
+
+
+//
+//  Theme grayscale controls
+//  - Search/password form buttons should match navbar search and calendar controls,
+//    not the blue link interaction system.
+//
+.search_form .btn-secondary,
+#post_password .btn-secondary {
+    background-color: var( --bp-button-bg-color );
+    border-color: var( --bp-button-border-color );
+    color: var( --bp-button-color );
+}
+
+.search_form .btn-secondary:hover,
+.search_form .btn-secondary:focus,
+.search_form .btn-secondary:active,
+#post_password .btn-secondary:hover,
+#post_password .btn-secondary:focus,
+#post_password .btn-secondary:active {
+    background-color: var( --bp-button-hover-bg-color );
+    border-color: var( --bp-button-hover-border-color );
+    color: var( --bp-button-hover-color );
+}
+
+//
+//  Navbar dropdown color theming is owned by layout/navbar.scss so it can
+//  switch cleanly with [data-bs-theme].
+//

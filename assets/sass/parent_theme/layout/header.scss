@@ -1,0 +1,87 @@
+//
+//  Header
+//
+header {
+
+    min-height: $bp_navbar_height;
+    flex: 0;
+
+    &.full {
+        min-height: var( --bp-header-min-height-desktop, #{$bp_header_home_min_height_desktop} );
+
+        // Re-introducing header BG due to having been commented out - unsure of reasoning
+        background: var( --bp-header-bg );
+
+        padding: $bp_header_padding;
+        display: flex;
+        align-content: center;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+
+        .description { display: block; }
+        .filter { display: block; }
+    }
+
+    &.bp_header_home.full {
+        min-height: var( --bp-header-min-height-desktop, #{$bp_header_home_min_height_desktop} );
+    }
+
+    &.bp_header_inner.full {
+        min-height: var( --bp-header-min-height-desktop, #{$bp_header_inner_min_height_desktop} );
+    }
+
+    &.cover {
+        background-repeat: no-repeat;
+        background-position: $bp_header_background_cover_position;
+        background-size: cover;
+    }
+
+    .filter {
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        position: absolute;
+        background-size: cover;
+        background: var( --bp-header-filter-color );
+    }
+
+    .description {
+        color: var( --bp-header-text-color );
+        font-weight: $bp_header_font_weight;
+        font-size: $bp_header_text_size;
+        padding: ru( 1 );
+        position: relative;
+
+        img.logo,
+        svg.logo {
+            display: inline-block;
+            width: auto;
+            height: auto;
+            max-width: $bp_header_description_logo_max_width;
+            max-height: $bp_header_description_logo_max_height;
+            margin: 0 0 ru( 0.5 );
+        }
+    }
+
+    @media( max-width: $bp_header_breakpoint_1 ) { padding: $bp_header_padding_responsive_1; }
+
+    @media( max-width: $bp_header_breakpoint_2 ) {
+
+        &.full {
+            min-height: var( --bp-header-min-height-responsive-2, #{$bp_header_home_min_height_responsive_2} );
+        }
+
+        &.bp_header_home.full {
+            min-height: var( --bp-header-min-height-responsive-2, #{$bp_header_home_min_height_responsive_2} );
+        }
+
+        &.bp_header_inner.full {
+            min-height: var( --bp-header-min-height-responsive-2, #{$bp_header_inner_min_height_responsive_2} );
+        }
+
+        .description { font-size: $bp_header_text_size_responsive_2; }
+    }
+}

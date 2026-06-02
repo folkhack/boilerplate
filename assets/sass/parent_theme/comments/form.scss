@@ -1,0 +1,46 @@
+#comments_closed_message { margin: ru( 1 ) 0; }
+
+// Only the root #respond ID gets top/bottom margin (will be the only one with #respond)
+#respond { margin: ru( 1.5 ) 0 ru( 0.5 ); }
+
+.comment-respond {
+
+    background: var( --bp-comment-form-bg-color );
+    padding: ru( 1 );
+
+    h5 { margin: 0 0 ru( 0.5 ); }
+
+    p.form-submit {
+        margin: 0;
+        text-align: center;
+    }
+
+    .posting_as {
+        font-size: 0.9rem;
+        margin: 0 0 ru( 0.25 );
+    }
+
+    .comment_title { display: block; }
+    .reply_title { display: none; }
+}
+
+// Comment form specific to the reply-to comment feature (descendant of li.comment)
+li.comment {
+
+    & > .comment_form_target {
+
+        // Hide comment form by default for comments
+        display: none;
+
+        .comment_title { display: none; }
+        .reply_title { display: block; }
+    }
+
+    // Only show comment form when parent li.comment "replying" class present
+    &.replying > .comment_form_target { display: block; }
+}
+
+@media( max-width: $bp_comment_breakpoint_1 ) {
+
+    #respond { margin: ru( 1 ) 0 ru( 0.5 ); }
+}

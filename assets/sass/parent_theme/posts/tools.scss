@@ -1,0 +1,112 @@
+#post_tools {
+
+    border-bottom: var( --bp-theme-border );
+    padding: ru( 0.75 ) 0;
+    margin: 0 0 ru( 1 );
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    .prev_post,
+    .next_post {
+        flex: 1;
+        min-width: 0;
+
+        a,
+        a:visited { color: var( --bp-post-prev-next-link-color ); }
+
+        a:hover,
+        a:focus,
+        a:active { color: var( --bp-post-prev-next-link-hover-color ); }
+    }
+
+    .prev_post a,
+    .next_post a {
+        display: flex;
+        align-items: center;
+    }
+
+    .prev_post {
+        order: 0;
+
+        a { justify-content: flex-start; }
+
+        span.post_title {
+            padding: 0 ru( 0.5 );
+            white-space: normal;
+            text-align: left;
+        }
+    }
+
+    .next_post {
+        order: 2;
+
+        a { justify-content: flex-end; }
+
+        span.post_title {
+            margin: 0 ru( 0.5 );
+            white-space: normal;
+            text-align: right;
+        }
+    }
+}
+
+@media( max-width: $bp_post_page_tools_breakpoint_1 ) {
+
+    #post_tools {
+        flex-direction: column;
+
+        .prev_post,
+        .next_post {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 0 ru( 1.5 ); // Symmetrical safe-zone for the arrows
+            box-sizing: border-box; // Ensures padding doesn't widen the 100% container
+
+            a {
+                display: inline-flex;
+                position: relative;
+                justify-content: center;
+            }
+
+            span.post_title {
+                text-align: center;
+                margin: 0;
+                padding: 0; // Resets both margin and padding from desktop to ensure perfect centering
+            }
+
+            i {
+                position: absolute;
+                top: 50%;
+                transform: translateY( -50% );
+            }
+        }
+
+        .prev_post {
+            order: 1;
+
+            i {
+                right: 100%;
+                margin-right: ru( 0.25 );
+            }
+        }
+
+        .next_post {
+            order: 2;
+            margin-top: ru( 0.25 );
+
+            i {
+                left: 100%;
+                margin-left: ru( 0.25 );
+            }
+        }
+    }
+}
+
+// Pages borrow the social sharing tools with the .post_meta container
+#page_tools {
+    border-top: var( --bp-theme-border );
+    margin: ru( 1 ) 0 0;
+}

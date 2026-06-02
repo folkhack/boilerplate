@@ -1,0 +1,219 @@
+//
+//  Media support
+//  - WordPress MediaElement.js audio/video players (mejs)
+//  - Gallery/lightbox polish (Fancybox v6)
+//
+
+//
+//  Shared selector groups
+//  - Keep the long WP/MEJS/Fancybox selector lists in one place so the rules
+//    that target them stay readable and DRY
+//
+$bp_media_players: '.wp-video, .wp-audio-shortcode, .mejs-container';
+$bp_media_player_frames: '.wp-video, .mejs-container';
+$bp_gallery_captions: '.gallery-item figcaption, .gallery-item .gallery-caption, .wp-block-gallery figcaption, .wp-block-gallery .wp-element-caption, .wp-block-gallery .blocks-gallery-item__caption, .wp-block-gallery.has-nested-images figure.wp-block-image figcaption, .wp-block-gallery.has-nested-images figure.wp-block-image .wp-element-caption, .blocks-gallery-item figcaption, .blocks-gallery-item__caption, .wp-block-image figcaption, .wp-block-image .wp-element-caption, .wp-caption-text';
+$bp_lightbox_captions: '.bp_fancybox_media .fancybox__caption, .bp_fancybox_media .fancybox__footer .fancybox__caption, .bp_fancybox_media .f-carousel__slide .fancybox__caption, .bp_fancybox_media .fancybox__slide .fancybox__caption';
+
+//
+//  MediaElement.js players
+//
+#{$bp_media_players},
+.wp-block-audio,
+.wp-block-video {
+    margin: $bp_media_player_margin;
+}
+
+#{$bp_media_players} {
+    max-width: 100%;
+}
+
+#{$bp_media_player_frames} {
+    border: $bp_border_width solid var( --bp-media-player-border-color );
+    border-radius: $bp_media_player_border_radius;
+    background: var( --bp-media-player-bg-color ) !important;
+    overflow: hidden;
+}
+
+.wp-audio-shortcode.mejs-container,
+.wp-audio-shortcode .mejs-container,
+audio.wp-audio-shortcode {
+    width: 100% !important;
+}
+
+.mejs-container {
+
+    .mejs-controls,
+    .mejs-controls:not( [style*="display: none"] ) {
+        background: var( --bp-media-player-controls-bg-color ) !important;
+        background-image: none !important;
+        color: var( --bp-media-player-controls-color );
+    }
+
+    .mejs-time,
+    .mejs-time span,
+    .mejs-currenttime,
+    .mejs-duration {
+        color: var( --bp-media-player-controls-color );
+        text-shadow: none;
+    }
+
+    // Do not reset .mejs-button > button backgrounds. Those are the control
+    // icons. Background shorthand/color overrides here will make controls vanish.
+    .mejs-button > button:focus {
+        outline: 1px solid var( --bp-media-player-control-focus-outline-color );
+        outline-offset: 1px;
+    }
+
+    .mejs-time-total,
+    .mejs-horizontal-volume-total {
+        background: var( --bp-media-player-rail-bg-color );
+    }
+
+    .mejs-time-loaded {
+        background: var( --bp-media-player-rail-loaded-color );
+    }
+
+    .mejs-time-current,
+    .mejs-horizontal-volume-current {
+        background: var( --bp-media-player-rail-current-color );
+    }
+
+    .mejs-time-hovered,
+    .mejs-time-handle-content {
+        background: var( --bp-media-player-handle-bg-color );
+        border-color: var( --bp-media-player-handle-border-color );
+    }
+}
+
+//
+//  Gallery thumbnails (in-page)
+//
+.wp-block-gallery,
+.gallery {
+
+    a img,
+    a:hover img,
+    a:focus img {
+        transform: none;
+        transition: none;
+    }
+}
+
+#{$bp_gallery_captions} {
+    background: var( --bp-media-gallery-caption-bg-color ) !important;
+    background-image: $bp_media_gallery_caption_background_image !important;
+    box-shadow: none !important;
+    box-sizing: border-box;
+    color: var( --bp-media-gallery-caption-color ) !important;
+    display: block;
+    font-size: $bp_media_gallery_caption_font_size;
+    line-height: $bp_media_gallery_caption_line_height;
+    text-align: $bp_media_gallery_caption_text_align;
+    text-shadow: none !important;
+    border-top: $bp_border_width solid var( --bp-media-gallery-caption-border-color );
+    margin: $bp_media_gallery_caption_margin !important;
+    opacity: 1;
+    padding: $bp_media_gallery_caption_padding !important;
+    width: 100%;
+}
+
+.wp-block-gallery.has-nested-images figure.wp-block-image {
+
+    &::before {
+        display: none !important;
+    }
+
+    figcaption,
+    .wp-element-caption {
+        max-height: none;
+        overflow: visible;
+        position: static;
+    }
+}
+
+//
+//  Fancybox v6
+//  - Light-touch and variable-driven. The plugin owns image sizing/panzoom/
+//    carousel math; theme CSS only handles colors, captions, and documented
+//    thumbnail custom properties.
+//
+.fancybox__container,
+.bp_fancybox_media {
+    --fancybox-bg: var( --bp-media-lightbox-bg-color );
+    --fancybox-color: var( --bp-media-lightbox-caption-color );
+    --fancybox-content-color: var( --bp-media-lightbox-caption-color );
+    color: var( --bp-media-lightbox-caption-color );
+}
+
+.fancybox__content,
+.has-image .fancybox__content,
+.f-panzoom__content {
+    background: var( --bp-media-lightbox-content-bg-color ) !important;
+    padding: $bp_media_lightbox_content_padding !important;
+}
+
+#{$bp_lightbox_captions} {
+    background: var( --bp-media-lightbox-caption-bg-color ) !important;
+    background-image: none !important;
+    color: var( --bp-media-lightbox-caption-color ) !important;
+    border-top: $bp_border_width solid var( --bp-media-lightbox-caption-border-color );
+    max-width: $bp_media_lightbox_caption_max_width;
+    margin: $bp_media_lightbox_caption_margin;
+    padding: $bp_media_lightbox_caption_padding !important;
+    text-shadow: none !important;
+}
+
+.bp_fancybox_media {
+
+    .fancybox__caption *,
+    .fancybox__footer .fancybox__caption * {
+        color: inherit !important;
+    }
+
+    .fancybox__caption a,
+    .fancybox__caption a:visited,
+    .fancybox__footer .fancybox__caption a,
+    .fancybox__footer .fancybox__caption a:visited {
+        color: var( --bp-media-lightbox-link-color ) !important;
+
+        &:hover,
+        &:focus,
+        &:active {
+            color: var( --bp-media-lightbox-link-hover-color ) !important;
+        }
+    }
+
+    .fancybox__footer {
+        background: var( --bp-media-lightbox-bg-color ) !important;
+        background-image: none !important;
+    }
+}
+
+//
+//  Fancybox classic thumbs
+//  - Native "classic" type: uniform fixed-size boxes with object-fit crop.
+//    Reliable carousel positioning (every slide is the same width). We set the
+//    documented box + image custom properties and leave layout to the plugin.
+//
+.bp_fancybox_media,
+.bp_fancybox_media .fancybox__thumbs,
+.bp_fancybox_media .f-thumbs {
+    --f-thumbs-bg: var( --bp-media-lightbox-thumb-bar-bg-color );
+    --f-thumbs-padding-x: #{$bp_media_lightbox_thumb_bar_padding_x};
+    --f-thumbs-padding-y: #{$bp_media_lightbox_thumb_bar_padding_y};
+    --f-thumbs-viewport-padding-x: #{$bp_media_lightbox_thumb_viewport_padding_x};
+    --f-thumbs-viewport-padding-y: #{$bp_media_lightbox_thumb_viewport_padding_y};
+    --f-thumbs-gap: #{$bp_media_lightbox_thumb_gap};
+    --f-thumb-width: #{$bp_media_lightbox_thumb_width};
+    --f-thumb-height: #{$bp_media_lightbox_thumb_height};
+    --f-thumb-img-fit: #{$bp_media_lightbox_thumb_img_fit};
+    --f-thumb-bg: var( --bp-media-lightbox-thumb-bg-color );
+    --f-thumb-opacity: #{$bp_media_lightbox_thumb_opacity};
+    --f-thumb-hover-opacity: #{$bp_media_lightbox_thumb_hover_opacity};
+    --f-thumb-selected-opacity: #{$bp_media_lightbox_thumb_active_opacity};
+    --f-thumb-focus-shadow: var( --bp-media-lightbox-thumb-focus-shadow );
+    --f-thumb-border-radius: #{$bp_media_lightbox_thumb_border_radius};
+    --f-scrollbar-track-bg: var( --bp-media-lightbox-thumb-scrollbar-track-color );
+    --f-scrollbar-thumb-bg: var( --bp-media-lightbox-thumb-scrollbar-thumb-color );
+    --f-thumb-selected-shadow: none;
+}

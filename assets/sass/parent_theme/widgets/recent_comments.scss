@@ -1,0 +1,24 @@
+.widget_recent_comments {
+
+    font-size: 1rem;
+
+    a { font-weight: $font-weight-bold; }
+
+    .comment-author-link a { font-weight: $font-weight-normal; }
+
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    li {
+        clear: both;
+        line-height: 1.4;
+        padding: ru( 0.5 ) 0;
+
+        &:not( :last-child ) {
+            border-bottom: var( --bp-theme-border );
+        }
+    }
+}

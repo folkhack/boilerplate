@@ -1,0 +1,113 @@
+.print_hide { display: none; }
+
+@media print {
+
+    // Global hide enable
+    .print_hide { display: block !important; }
+
+    // Ensure no text decoration added to the links
+    a { text-decoration: none !important; }
+
+    // Disable flex elements
+    body,
+    div.bp_global_wrap,
+    div.bp_cols_wrap,
+    section.bp_page,
+    main.bp_content {
+        display: block !important;
+    }
+
+    // Disable admin bar padding
+    body.admin-bar { padding: 0; }
+
+    // Hide un-necessary elements
+    #wpadminbar,
+    nav#main_nav,
+    header.bp_header,
+    footer.bp_footer,
+    aside.bp_left,
+    aside.bp_right,
+    label.bp_aside_label,
+    input.bp_aside_chk,
+    div#post_tools,
+    div#respond,
+    ul.comment_tools,
+    div#paginate_wrap_desktop,
+    div#paginate_wrap_mobile,
+    .gravatar,
+    #bp_breadcrumbs,
+    .post_meta,
+    .bp_read_more {
+        display: none !important;
+    }
+
+    // Avoid breaking the page on these elements
+    img,
+    article.summary,
+    div.comment_text,
+    div.post_meta {
+        page-break-before: auto;
+        page-break-after: auto;
+        page-break-inside: avoid;
+    }
+
+    // Add margin to post meta
+    div.post_meta { margin-bottom: ru( 1 ); }
+
+    // Force page break for comments starting on their own page
+    #comments_print_heading { page-break-before: always; }
+
+    div.the_content {
+
+        // Fix color
+        color: var( --bp-print-text-color );
+        a { color: var( --bp-print-link-color ) !important; }
+
+        //
+        //  Append URL's to links
+        //
+
+        // 1. Base rule: Keeps normal links inline as expected
+        a[href^="mailto:"]:after,
+        a[href^="tel:"]:after,
+        a[href^="http://"]:after,
+        a[href^="https://"]:after {
+            color: var( --bp-print-link-url-color ) !important;
+            content: ' (' attr( href ) ')';
+        }
+
+        // 2. Header override: Forces line-break and scales down text
+        :is(h1, h2, h3, h4, h5, h6) {
+
+            a { color: var( --bp-print-heading-link-color ) !important; }
+
+            a[href^="mailto:"]:after,
+            a[href^="tel:"]:after,
+            a[href^="http://"]:after,
+            a[href^="https://"]:after {
+                display: block;
+                content: attr( href );
+                font-size: 0.4em;
+                font-weight: normal;
+                line-height: 1.2;
+            }
+        }
+
+        // Disable for direct links to images
+        a[href$="png"]:after,
+        a[href$="PNG"]:after,
+        a[href$="gif"]:after,
+        a[href$="GIF"]:after,
+        a[href$="webp"]:after,
+        a[href$="WEBP"]:after,
+        a[href$="bmp"]:after,
+        a[href$="BMP"]:after,
+        a[href$="jpg"]:after,
+        a[href$="jpeg"]:after,
+        a[href$="JPG"]:after,
+        a[href$="JPEG"]:after {
+
+            content: '' !important;
+        }
+    }
+}

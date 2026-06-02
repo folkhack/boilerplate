@@ -1,0 +1,178 @@
+//
+//  First H1 styling (page/post titles)
+//  - Link colors route through the post-header exception tokens.
+//
+main.bp_content h1:first-of-type {
+
+    margin: 0 0 ru( 1 );
+    padding: 0 0 ru( 1 );
+    border-bottom: var( --bp-theme-border );
+
+    a,
+    a:visited { color: var( --bp-post-header-link-color ); }
+
+    a:hover,
+    a:focus,
+    a:active { color: var( --bp-post-header-link-hover-color ); }
+}
+
+//
+//  Blockquote styling
+//
+blockquote {
+    background: var( --bp-blockquote-bg-color );
+    padding: ru( 1 );
+
+    *:last-child { margin-bottom: 0; }
+}
+
+//
+//  Disable text decoration for links
+//  - Bootstrap 5 underlines links by default; preserve BP visual parity.
+//
+a,
+a:visited {
+    color: var( --bp-link-color );
+    transition: color $bp_transition_time, background-color $bp_transition_time, border-color $bp_transition_time, opacity $bp_transition_time, filter $bp_transition_time;
+}
+
+a:hover,
+a:focus,
+a:active {
+    color: var( --bp-link-hover-color );
+}
+
+a,
+a:visited,
+a:hover,
+a:focus,
+a:active {
+    text-decoration: none;
+}
+
+//
+//  Add a required red highlight for form asterisks, etc.
+//
+span.required { color: $red; }
+
+//
+//  Add a general utility class for hidden
+//
+.hidden { display: none; }
+
+
+//
+//  Disable animated anchor scrolling
+//  - Comment redirects and hash targets should land immediately.
+//
+html,
+body {
+    scroll-behavior: auto !important;
+}
+
+body {
+    background-color: var( --bp-body-bg-color );
+    color: var( --bp-body-color );
+}
+
+//
+//  Ensure WordPress screen reader classes are hidden but readable
+//  - https://make.wordpress.org/accessibility/handbook/markup/the-css-class-screen-reader-text/
+//  - We use the Bootstrap 5 method and just extend it
+//
+.screen-reader-text {
+    @extend .visually-hidden;
+}
+
+//
+//  Add rhythm unit margin to block-cover elements
+//
+.wp-block-cover { margin: 0 0 ru( 1 ); }
+
+//
+//  Search
+//
+body.search {
+
+    #search_page_form_wrap {
+        max-width: $bp_search_page_form_max_width;
+        margin: ru( 0.25 ) auto;
+    }
+
+    .the_content h4 {
+        margin: 0;
+        text-align: center;
+        padding: 0 0 ru( 0.5 );
+        margin: 0 0 ru( 1 );
+        border-bottom: var( --bp-theme-border );
+    }
+
+    article.summary {
+
+        padding: 0 0 ru( 1 );
+        margin: 0 0 ru( 1 );
+        border-bottom: var( --bp-theme-border );
+
+        h2 .badge {
+            margin: 0 ru( 0.25 ) 0 0;
+            border: var( --bp-theme-border );
+            position: relative;
+            top: -2px;
+        }
+    }
+}
+
+//
+//  Base gravatar styling
+//
+.gravatar img {
+    border-radius: $bp_gravatar_border_radius;
+    border: $bp_border_width solid var( --bp-gravatar-border-color );
+    width: $bp_gravatar_size;
+    min-width: $bp_gravatar_size;
+    margin: 0 ru( 0.5 ) 0 0;
+}
+
+//
+//  Lazy-loaded background images
+//
+.lazy { background-image: none !important; }
+
+//
+//  Breadcrumbs
+//  - Keep breadcrumb contrast/hover states aligned with the theme link system.
+//  - Do not use container opacity for the fade treatment; it prevents hover
+//    colors from reaching full contrast.
+//
+#bp_breadcrumbs {
+
+    background: var( --bp-breadcrumbs-bg-color );
+    color: var( --bp-breadcrumbs-text-color );
+    padding: $bp_breadcrumbs_padding;
+    margin: $bp_breadcrumbs_margin;
+    border-bottom: var( --bp-breadcrumbs-border-bottom );
+
+    .fade { opacity: 1; }
+
+    .crumb,
+    .delimiter { color: var( --bp-breadcrumbs-crumb-color ); }
+
+    a,
+    a:visited {
+        color: var( --bp-breadcrumbs-link-color );
+        transition: color $bp_transition_time;
+    }
+
+    a:hover,
+    a:focus,
+    a:active {
+        color: var( --bp-breadcrumbs-link-hover-color );
+    }
+
+    .current {
+        color: var( --bp-breadcrumbs-current-color );
+        font-weight: $font-weight-bold;
+    }
+
+    .delimiter { margin: $bp_breadcrumbs_delimiter_margin; }
+}

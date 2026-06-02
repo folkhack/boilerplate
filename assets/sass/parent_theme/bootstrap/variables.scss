@@ -1,0 +1,123 @@
+//
+//  Bootstrap 5 Variable Overrides
+//  - Overrides default BS5 configuration in "node_modules/bootstrap/scss/variables"
+//
+
+// Disable rounded edges
+$enable-rounded : false !default;
+
+// Theme follows these line heights and font-sizes for it's
+//    responsive/rhythm-unit driven typography
+$line-height-lg   : 1.8 !default;
+$line-height-base : 1.7 !default;
+$line-height-sm   : 1.6 !default;
+
+$font-size-lg   : 1.1rem !default;
+$font-size-base : 1rem   !default;
+$font-size-sm   : 0.9rem !default;
+
+$font-weight-lighter   : 100 !default;
+$font-weight-light     : 300 !default;
+$font-weight-normal    : 400 !default;
+$font-weight-medium    : 600 !default; // Open Sans package does not ship a 500 face.
+$font-weight-semibold  : 600 !default;
+$font-weight-bold      : 700 !default;
+$font-weight-bolder    : 800 !default;
+$font-weight-base      : $font-weight-normal !default;
+
+// Fix margin-bottom for paragraphs and headlines to follow theme
+//    rhythm unit
+
+// Set the Bootstrap 5 spacers
+$spacers: (
+    0: 0,
+    1: .25rem,
+    2: .5rem,
+    3: 1rem,
+    4: 1.5rem,
+    5: 3rem,
+) !default;
+
+// Set rhythm unit spacing variables
+$headings-margin-bottom  : ru( 1 )    !default;
+$hr-margin-y             : ru( 1 )    !default;
+$paragraph-margin-bottom : ru( 0.5 )  !default;
+$dropdown-divider-margin-y : ru( 0.25 ) !default;
+$navbar-padding-y        : ru( 0.25 ) !default;
+$navbar-padding-x        : ru( 0.5 )  !default;
+
+// Desaturate the greys
+$gray-100 : #f5f5f5 !default;
+$gray-200 : #eaeaea !default;
+$gray-300 : #dbdbdb !default;
+$gray-400 : #cccccc !default;
+$gray-500 : #aaaaaa !default;
+$gray-600 : #848484 !default;
+$gray-700 : #595959 !default;
+$gray-800 : #3d3d3d !default;
+$gray-900 : #2d2d2d !default;
+
+// Ensure full white/black
+$white : #fff;
+$black : #000;
+
+$blue:    #3764ed !default;
+$indigo:  #7631e8 !default;
+$purple:  #b95cea !default;
+$pink:    #e55cab !default;
+$red:     #f44d4d !default;
+$orange:  #f26c2a !default;
+$yellow:  #ffde39 !default;
+$green:   #92b54e !default;
+$teal:    #4eb594 !default;
+$cyan:    #5cdae0 !default;
+
+$primary:   $blue !default;
+$secondary: $gray-700 !default;
+$success:   $green !default;
+$info:      $cyan !default;
+$warning:   $yellow !default;
+$danger:    $red !default;
+$light:     $gray-100 !default;
+$dark:      $black !default;
+
+// Link defaults
+// - Keep Bootstrap-generated link utilities on the same blue system as the
+//   theme-owned link tokens in parent_theme/variables.scss.
+// - Light/default links start slightly darker for contrast; hover is 15% lighter.
+$link-color       : shade-color( $primary, 15% ) !default;
+$link-hover-color : tint-color( $link-color, 15% ) !default;
+$btn-link-color       : $link-color !default;
+$btn-link-hover-color : $link-hover-color !default;
+
+// Open Sans font override
+$font-family-sans-serif: 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji" !default;
+$font-family-base: $font-family-sans-serif !default;
+
+// Set the body colors
+$body-bg    : $white !default;
+$body-color : $black !default;
+
+// Set the navbar colors
+$navbar-dark-color          : $gray-500 !default;
+$navbar-dark-hover-color    : $white !default;
+$navbar-dark-active-color   : $white !default;
+$navbar-dark-disabled-color : $gray-700 !default;
+
+// Default to white on black dropdown colors
+$dropdown-bg:         $dark !default;
+$dropdown-link-color: $white !default;
+
+// Set the pagination colors
+$pagination-color                 : $gray-700 !default;
+$pagination-bg                    : transparent !default;
+$pagination-border-color          : $gray-300 !default;
+$pagination-active-color          : $gray-700 !default;
+$pagination-active-bg             : $gray-200 !default;
+$pagination-active-border-color   : $pagination-border-color !default;
+$pagination-hover-color           : $gray-700 !default;
+$pagination-hover-bg              : $gray-200 !default;
+$pagination-hover-border-color    : $pagination-border-color !default;
+$pagination-disabled-color        : $black !default;
+$pagination-disabled-bg           : $gray-200 !default;
+$pagination-disabled-border-color : $pagination-border-color !default;

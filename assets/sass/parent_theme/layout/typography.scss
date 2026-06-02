@@ -1,0 +1,156 @@
+//
+//  Vertical rhythm + responsive typography
+//  - Based on https://zellwk.com/blog/responsive-vertical-rhythm/
+//  - One (1) rhythm unit = calc( var( --baseline ) * 1rem )
+//
+
+// Applies the base font styling to the :root element
+// - https://developer.mozilla.org/en-US/docs/Web/CSS/:root
+:root {
+
+    // Responsive typography - very large screens by default
+    --baseline: #{$line-height-lg};
+
+    // Break word for consecutive strings that may break layout
+    -ms-word-break: break-word;
+    word-break: break-word;
+}
+
+body {
+
+    font-family: #{$bp_body_font_family};
+    font-size: #{$font-size-lg};
+    font-weight: $bp_body_font_weight;
+
+    // Always set the line-height to the --baseline variable
+    line-height: var( --baseline );
+
+    // Keep browser rendering stable with the explicit Open Sans weights we ship.
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+// Ensure all common elements have their margins/line-heights reset to the vertical rhythm
+// - Headings and paragraphs handled by $headings-margin-bottom and $paragraph-margin-bottom
+// - No margins except margin-bottom set to 1/2 rhythm unit for minor typographic elements, and 1 for major ones
+// - All line-heights reset to vertical rhythm baseline
+ul,
+ol,
+pre,
+blockquote,
+address,
+legend,
+dd,
+table,
+figure {
+    line-height: var( --baseline );
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    line-height: calc( var( --baseline ) * $bp_header_lineheight_multiplier );
+}
+
+// 3/4 rhythm unit margin-bottom
+ul,
+ol {
+    margin: 0 0 ru( 0.75 );
+    padding: 0 0 0 ru();
+
+    & > ul, & > ol { margin: 0; }
+}
+
+// 1 rhythm unit margin-bottom
+pre,
+blockquote,
+address,
+legend,
+dd,
+table,
+figure {
+    margin: ru( 0.75 ) 0;
+}
+
+// Add font-family and margins on top/bottom of headings
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: $bp_h_font_family;
+}
+
+h1, .h1 { margin: $bp_header_h1_margin; }
+h2, .h2 { margin: $bp_header_h2_margin; }
+h3, .h3 { margin: $bp_header_h3_margin; }
+h4, .h4 { margin: $bp_header_h4_margin; }
+h5, .h5 { margin: $bp_header_h5_margin; }
+h6, .h6 { margin: $bp_header_h6_margin; }
+
+// Fix the <hr> divider line to have configurable rhythm unit on the top and bottom
+hr,
+hr.wp-block-separator {
+    border-top: $bp_border_width var( --bp-hr-border-color ) solid;
+    color: var( --bp-hr-border-color );
+    margin: ru( 1 ) 0;
+    opacity: 1;
+}
+
+hr.double { margin: ru( 2 ) 0; }
+hr.quarter { margin: ru( 0.25 ) 0; }
+hr.half { margin: ru( 0.5 ) 0; }
+hr.three_quarters { margin: ru( 0.75 ) 0; }
+hr.no_margin { margin: 0; }
+
+// Theme font weights
+h1, h2, h3, h4, h5, .h1, .h2, .h3, .h4, .h5 { font-weight: $bp_h_large_font_weight; }
+h6, .h6 { font-weight: $bp_h_small_font_weight; }
+
+// Strong / b
+b, strong { font-weight: $font-weight-bold; }
+
+// Responsive typography - medium screens
+@media( max-width: #{$bp_responsive_type_breakpoint_1} ) {
+
+    :root { --baseline: #{$line-height-base}; }
+    body  { font-size: #{$font-size-base}; }
+}
+
+// Responsive typography - small screens
+@media( max-width: #{$bp_responsive_type_breakpoint_2} ) {
+
+    :root { --baseline: #{$line-height-sm}; }
+    body  { font-size: #{$font-size-sm}; }
+
+    // Tone down header sizing
+    h1 { font-size: $font-size-sm * 1.7; }
+    h2 { font-size: $font-size-sm * 1.6; }
+    h3 { font-size: $font-size-sm * 1.55; }
+    h4 { font-size: $font-size-sm * 1.25; }
+    h5 { font-size: $font-size-sm * 1.15; }
+
+    // Add bold to h4, and h5 since they're not as obvious headers with smaller scale
+    h4, h5, .h4, .h5 { font-weight: $bp_h_small_font_weight; }
+}
+
+// Fix pre wrapping (forces to break if longer than layout)
+pre {
+    white-space: pre-wrap;
+    white-space: -moz-pre-wrap;
+    word-wrap: break-word;
+}
+
+// Fix <summary> margins
+summary { margin: 0 0 ru( 0.5 ); }
+
+// Fix the outrageous padding for pullquote
+.wp-block-pullquote {
+    padding: 0 !important;
+    font-size: 2rem;
+    cite { font-size: 1rem; }
+}
+
+// Border colors for tables
+table th,
+table td {
+    border-color: var( --bp-theme-border-color ) !important;
+}

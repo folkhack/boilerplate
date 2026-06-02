@@ -1,0 +1,156 @@
+// Meta (both summary / single)
+.post_meta {
+
+    align-self: end;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    width: 100%;
+    border-top: var( --bp-theme-border );
+    border-bottom: var( --bp-theme-border );
+    font-size: 1rem;
+    padding: ru( 0.35 ) ru( 0.25 );
+    line-height: 1.5;
+
+    &.single { margin: ru( 1.25 ) 0 0; }
+
+    a,
+    a:visited { color: var( --bp-post-meta-link-color ); }
+
+    a:hover,
+    a:focus,
+    a:active { color: var( --bp-post-meta-link-hover-color ); }
+
+    .short { display: none; }
+
+    .items {
+        display: flex;
+        align-items: center;
+        color: var( --bp-post-meta-items-color );
+        text-align: right;
+        margin: ru( 0.25 ) 0 ru( 0.25 ) auto;
+        max-width: 50%;
+        font-size: 0.85rem;
+    }
+
+    // Smaller / muted post date
+    .post_date {
+        color: var( --bp-post-meta-date-color );
+        font-size: 0.9rem;
+    }
+
+    // single.php overrides
+    &.single {
+
+        // Full-sized Gravatar
+        // - Gravatar width as defined in post-author.php
+        .gravatar img {
+            width: $bp_post_meta_gravatar_size;
+            min-width: $bp_post_meta_gravatar_size;
+            height: $bp_post_meta_gravatar_size;
+            min-height: $bp_post_meta_gravatar_size;
+        }
+    }
+
+    .author_time {
+        display: flex;
+        align-items: center;
+    }
+
+
+    &.no_excerpt { margin: 0; }
+}
+
+@media( max-width: $bp_post_meta_size_breakpoint_1 ) {
+
+    .post_meta {
+
+        .full { display: none; }
+        .short { display: inline; }
+
+        .gravatar img {
+            width: $bp_post_meta_gravatar_size_responsive_1;
+            min-width: $bp_post_meta_gravatar_size_responsive_1;
+            height: $bp_post_meta_gravatar_size_responsive_1;
+            min-height: $bp_post_meta_gravatar_size_responsive_1;
+        }
+
+        .post_date { font-size: 0.8rem; }
+
+    }
+
+    // Disable "Tags:" and "Categories:" for summary
+    &.summary .post_meta .items .title { display: none; }
+}
+
+
+@media( max-width: $bp_post_meta_single_breakpoint_1 ) {
+
+    .single .post_meta {
+
+        flex-direction: column;
+
+        .author_time {
+            text-align: center;
+            margin: ru( 0.25 ) auto;
+            display: block;
+        }
+
+        .gravatar img {
+            margin: 0 auto;
+            width: calc( $bp_post_meta_gravatar_size * 0.75 );
+            height: calc( $bp_post_meta_gravatar_size * 0.75 );
+        }
+
+        .items {
+            display: block;
+            text-align: center;
+            margin: ru( 0.25 ) 0;
+            padding: 0;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .items_sub_wrap {
+            width: 100%;
+            text-align: center;
+
+            & > div { margin: 0 0 ru( 0.25 ); }
+            & > div:last-of-type { margin: 0; }
+        }
+    }
+}
+
+@media( max-width: $bp_post_meta_summary_breakpoint_1 ) {
+
+    .summary .post_meta {
+
+        flex-direction: column;
+
+        .author_time {
+            text-align: center;
+            margin: ru( 0.25 ) auto;
+            display: block;
+        }
+
+        .gravatar img { margin: 0 auto; }
+
+        .items {
+            display: block;
+            text-align: center;
+            margin: ru( 0.25 ) 0;
+            padding: 0;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .items_sub_wrap {
+            width: 100%;
+            text-align: center;
+
+            & > div { margin: 0 0 ru( 0.25 ); }
+            & > div:last-of-type { margin: 0; }
+        }
+    }
+}

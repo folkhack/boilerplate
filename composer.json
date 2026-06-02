@@ -1,0 +1,25 @@
+{
+    "name": "boilerplate/boilerplate",
+    "type": "wordpress-theme",
+    "description": "Parent Boilerplate WordPress theme.",
+    "keywords": [
+        "boilerplate",
+        "wordpress",
+        "theme",
+        "responsive",
+        "bootstrap-5",
+        "vite"
+    ],
+    "homepage": "https://github.com/folkhack/boilerplate",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "folkhack",
+            "email": "john.m.parks@gmail.com",
+            "homepage": "https://github.com/folkhack"
+        }
+    ],
+    "require": {
+        "php": ">=8.0.0"
+    }
+}

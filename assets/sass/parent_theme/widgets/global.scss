@@ -1,0 +1,39 @@
+.widget_container {
+
+    margin: 0 0 ru( 1 );
+
+    // One widget link contract for every core/custom widget.
+    // - Specific widgets may adjust layout/font-weight only.
+    // - Calendar navigation and RSS icon controls intentionally override this
+    //   later because they are button/icon treatments, not normal text links.
+    a,
+    a:visited {
+        color: var( --bp-widget-link-color );
+        transition: color $bp_transition_time,
+                    background-color $bp_transition_time,
+                    border-color $bp_transition_time;
+    }
+
+    a:hover,
+    a:focus,
+    a:active { color: var( --bp-widget-link-hover-color ); }
+
+    h5:first-of-type {
+        margin: 0 0 ru( 0.25 );
+
+        a,
+        a:visited { color: var( --bp-widget-heading-link-color ); }
+
+        a:hover,
+        a:focus,
+        a:active { color: var( --bp-widget-heading-link-hover-color ); }
+    }
+}
+
+//
+//  Widget archives/categories extends BS5 styling
+//
+select[name="archive-dropdown"],
+select[name="cat"] {
+    @extend .form-select;
+}

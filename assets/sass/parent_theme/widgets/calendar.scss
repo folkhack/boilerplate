@@ -1,0 +1,89 @@
+//
+//  Sidebar Calendar Widget
+//
+#wp-calendar {
+
+    font-size: 0.9rem;
+    border-top: $bp_border_width solid var( --bp-widget-calendar-border-color );
+    text-align: center;
+    width: 100%;
+    margin: 0;
+
+    .off { color: var( --bp-widget-calendar-off-color ); }
+    tbody td.pad { background: var( --bp-widget-calendar-pad-bg-color ); }
+
+    a,
+    a:visited {
+        color: var( --bp-widget-calendar-link-color );
+        background: var( --bp-widget-calendar-pad-bg-color );
+        font-weight: $font-weight-bold;
+        transition: background-color $bp_transition_time, color $bp_transition_time;
+    }
+
+    tbody td a {
+        display: block;
+        margin: ru( -0.25 ) ru( -0.125 );
+        padding: ru( 0.25 ) ru( 0.125 );
+    }
+
+    a:hover,
+    a:focus,
+    a:active {
+        color: var( --bp-widget-calendar-link-hover-color );
+    }
+
+    caption {
+        font-size: 1.25rem;
+        font-weight: $font-weight-normal;
+        caption-side: top;
+        color: var( --bp-widget-heading-link-color );
+        text-align: center;
+        margin-bottom: 0;
+        padding: 0 0 ru( 0.25 );
+    }
+
+    th {
+        background: var( --bp-widget-calendar-th-bg-color );
+        text-align: center;
+        text-transform: uppercase;
+    }
+
+    td {
+        background: var( --bp-widget-calendar-td-bg-color );
+        width: 14.285714%;
+    }
+
+    td, th {
+        border-right: $bp_border_width solid var( --bp-widget-calendar-border-color );
+        border-bottom: $bp_border_width solid var( --bp-widget-calendar-border-color );
+        padding: ru( 0.25 ) ru( 0.125 );
+    }
+
+    thead, tbody { border-left: $bp_border_width solid var( --bp-widget-calendar-border-color ); }
+}
+
+nav.wp-calendar-nav {
+
+    margin: ru( 0.25 ) 0 0;
+
+    a,
+    a:visited {
+        background: var( --bp-widget-calendar-btn-bg-color );
+        border: $bp_border_width solid var( --bp-widget-calendar-btn-border-color );
+        color: var( --bp-widget-calendar-btn-color );
+        display: inline-block;
+        font-weight: $font-weight-normal;
+        padding: 0 ru( 0.35 );
+    }
+
+    a:hover,
+    a:focus,
+    a:active {
+        background: var( --bp-widget-calendar-btn-hover-bg-color );
+        border-color: var( --bp-widget-calendar-btn-hover-border-color );
+        color: var( --bp-widget-calendar-btn-hover-color );
+    }
+
+    .wp-calendar-nav-prev { float: left; }
+    .wp-calendar-nav-next { float: right; }
+}

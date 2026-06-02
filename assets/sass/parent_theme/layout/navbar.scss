@@ -1,0 +1,249 @@
+//
+//  Main navigation at top
+//
+#main_nav {
+
+    // Bootstrap navbar variable overrides
+    --bs-navbar-color                : var( --bp-navbar-link-color );
+    --bs-navbar-hover-color          : var( --bp-navbar-link-hover-color );
+    --bs-navbar-active-color         : var( --bp-navbar-link-color );
+    --bs-navbar-disabled-color       : color-mix( in srgb, var( --bp-navbar-link-color ) 45%, transparent );
+    --bs-navbar-brand-color          : var( --bp-navbar-link-color );
+    --bs-navbar-brand-hover-color    : var( --bp-navbar-link-hover-color );
+    --bs-navbar-toggler-border-color : var( --bp-navbar-border-color );
+    --bs-navbar-toggler-icon-bg      : url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    --bs-navbar-brand-margin-end     : #{$bp_navbar_brand_margin_right};
+
+    background-color : var( --bp-navbar-bg-color );
+    border-bottom    : $bp_border_width solid var( --bp-navbar-border-color );
+    color            : var( --bp-navbar-link-color );
+
+    font-weight: $bp_navbar_font_weight;
+    top: 0;
+
+    &.offscreen { top: -9999px !important; }
+
+    .navbar-brand,
+    .nav-link,
+    .nav-link.active,
+    .nav-link.show,
+    .dropdown-item,
+    .dropdown-item.active {
+        color: var( --bp-navbar-link-color );
+        font-weight: $bp_navbar_font_weight;
+    }
+
+    .navbar-brand:visited,
+    .nav-link:visited,
+    .dropdown-item:visited {
+        color: var( --bp-navbar-link-color );
+    }
+
+    .nav-link:hover,
+    .nav-link:focus,
+    .nav-link:active,
+    .dropdown-item:hover,
+    .dropdown-item:focus,
+    .dropdown-item:active {
+        color: var( --bp-navbar-link-hover-color );
+        background: var( --bp-link-hover-bg-color );
+    }
+
+    .navbar-toggler {
+        border-color: var( --bp-navbar-border-color );
+        color: var( --bp-navbar-link-color );
+    }
+
+    .dropdown-menu {
+        background-color: var( --bp-navbar-dropdown-bg-color );
+        border-color: var( --bp-navbar-border-color );
+    }
+
+    .dropdown-item,
+    .dropdown-item.active {
+        color: var( --bp-navbar-dropdown-link-color );
+    }
+
+    .dropdown-item:visited {
+        color: var( --bp-navbar-dropdown-link-color );
+    }
+
+    .dropdown-item:hover,
+    .dropdown-item:focus,
+    .dropdown-item:active {
+        color: var( --bp-navbar-dropdown-link-hover-color );
+    }
+
+    .navbar-brand {
+
+        padding: var( --bs-navbar-padding-y ) var( --bs-navbar-padding-x );
+
+        h1.logo {
+            margin: 0;
+            padding: 0;
+            line-height: 1;
+            font-size: 1rem;
+            display: inline-block;
+        }
+
+        img.logo {
+            display: inline-block;
+            width: auto;
+            height: auto;
+            max-width: $bp_navbar_brand_image_max_width;
+            max-height: $bp_navbar_brand_image_max_height;
+            position: relative;
+            top: -2px;
+        }
+
+        .text {
+            display: inline-block;
+            margin: 0 0 0 ru( 0.25 );
+            font-weight: $bp_navbar_brand_font_weight;
+        }
+
+        h1.text { font-size: 1.1rem; }
+    }
+
+    form[role="search"] {
+        line-height: 0;
+        padding: var( --bs-navbar-padding-y ) var( --bs-navbar-padding-x );
+
+        .form-control:focus {
+            border: $bp_border_width solid var( --bp-input-border-color );
+        }
+    }
+
+    @media( max-width: $bp_navbar_breakpoint ) {
+        max-height: 100vh;
+        overflow-y: auto;
+    }
+}
+
+// Remove the left padding from the brand
+#main_nav > *:first-child { padding-left: 0; }
+
+// Remove the right padding from the last inner descendant
+// - Different from the brand padding override due to not being the custom brand
+#bp_navbar > ul:nth-child(2) > li:last-child > * { padding-right: 0; }
+
+html.bp_theme_resolved_light #main_nav,
+[data-bs-theme="light"] #main_nav {
+    --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2833, 37, 41, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+html.bp_theme_resolved_dark #main_nav,
+[data-bs-theme="dark"] #main_nav {
+    --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+// Bump the fixed navigation down and add body padding to accommodate
+//    for top-fixed admin bar
+body.admin-bar {
+
+    padding: calc( 32px + #{$bp_body_top_padding} ) 0 0 0;
+    #main_nav { top: 32px; }
+
+    #wpadminbar {
+        z-index: 2500 !important;
+    }
+
+    @media( max-width: 782px ) {
+
+        padding: calc( 46px + #{$bp_body_top_padding} ) 0 0 0;
+
+        #main_nav { top: 46px; }
+
+        #wpadminbar {
+            top: 0 !important;
+            position: fixed !important;
+        }
+    }
+}
+
+// Fixes element spacing/etc on configured BS5 navbar breakpoint
+@media( max-width: $bp_navbar_breakpoint ) {
+
+    #main_nav form[role="search"] {
+
+        margin: ru( 0.5 ) 0;
+        padding: 0;
+    }
+}
+
+//
+//  Light/dark toggle
+//
+.navbar-nav {
+
+    .bp_color_mode_toggle_item {
+        align-items: center;
+        display: flex;
+    }
+
+    .bp_color_mode_toggle {
+        line-height: 1;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+
+        &:hover,
+        &:active,
+        &:target,
+        &:focus,
+        &:focus-visible,
+        &:focus-within {
+            color: var( --bp-neutral-link-color ) !important;
+            background: none !important;
+        }
+    }
+
+    .bp_color_mode_toggle_icon { font-size: 1.5rem; }
+
+    .bp_color_mode_toggle_text {
+        line-height: var( --baseline );
+    }
+}
+
+@media( max-width: $bp_navbar_breakpoint ) {
+
+    .navbar-nav {
+
+        .bp_color_mode_toggle_item {
+            align-items: stretch;
+            display: block;
+        }
+
+        .bp_color_mode_toggle {
+            justify-content: flex-start;
+            width: 100%;
+        }
+
+        .bp_color_mode_toggle_icon_only .bp_color_mode_toggle {
+            justify-content: flex-start;
+            min-width: 0;
+        }
+
+        // Icon-only color mode toggles should become readable menu rows once
+        //    the navbar collapses - WAY better experience than just the icon!
+
+        .bp_color_mode_toggle_icon { margin-right: ru( 0.25 ); }
+
+        // Bootstrap's .visually-hidden utility uses !important, so the
+        //    responsive reveal needs matching specificity.
+        .bp_color_mode_toggle_text.visually-hidden {
+            border: 0 !important;
+            clip: auto !important;
+            clip-path: none !important;
+            height: auto !important;
+            margin: 0 !important;
+            overflow: visible !important;
+            padding: 0 !important;
+            position: static !important;
+            white-space: nowrap !important;
+            width: auto !important;
+        }
+    }
+}

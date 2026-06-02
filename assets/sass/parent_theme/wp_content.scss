@@ -1,0 +1,64 @@
+// WordPress image cover
+.wp-block-cover { margin: 0 0 ru( 1 ) !important; }
+
+// WordPress element buttons
+.wp-element-button {
+    border-radius: $border-radius-sm !important;
+    background: var( --bp-button-bg-color ) !important;
+    color: var( --bp-button-color ) !important;
+    border: var( --bp-button-border-color ) $bp_border_width solid !important;
+    padding: ru( 0.125 ) ru( 0.25 ) !important;
+
+    &:hover {
+        background: var( --bp-button-hover-bg-color ) !important;
+        color: var( --bp-button-hover-color ) !important;
+        border-color: var( --bp-button-hover-border-color ) !important;
+    }
+}
+
+// WordPress block icons
+.wp-block-icon {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+// Center embed blocks
+.wp-block-embed__wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+// Fix padding + position for WordPress icons
+.wp-block-icon.aligncenter {
+    margin: ru( 0.25 ) auto !important;
+    position: relative;
+    top: 2px;
+}
+
+.wp-block-icon.alignright {
+    margin: 0 0 0 ru( 0.25 ) !important;
+    position: relative;
+    top: 2px;
+}
+
+.wp-block-icon.alignleft {
+    margin: 0 ru( 0.25 ) 0 0 !important;
+    position: relative;
+    top: 2px;
+}
+
+// Fix accordion margins
+.wp-block-accordion-heading {
+    margin-bottom: ru( 0.25 );
+}
+
+// Fix columns/group/row spacing to respect vertical rhythm
+:where(.wp-block-columns.is-layout-flex),
+:where(.is-layout-grid),
+:where(.is-layout-flex) {
+    gap: ru( 1 ) !important;
+}
+
+:where(.wp-block-columns) {
+    margin-bottom: ru( 1 ) !important;
+}

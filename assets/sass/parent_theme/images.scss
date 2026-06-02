@@ -1,0 +1,66 @@
+//
+//  Images
+//
+img,
+figure {
+    max-width: 100%;
+    height: auto;
+}
+
+.aligncenter,
+.wp-block-image .aligncenter {
+    display: block;
+    margin: ru( 1 ) auto !important;
+}
+
+.alignright,
+.wp-block-image .alignright {
+    float: right;
+    margin: ru( 0.25 ) 0 ru( 0.25 ) ru( 1 ) !important;
+}
+
+.alignleft,
+.wp-block-image .alignleft {
+    float: left;
+    margin: ru( 0.25 ) ru( 1 ) ru( 0.25 ) 0 !important;
+}
+
+.alignleft,
+.alignright,
+.wp-block-image .alignleft,
+.wp-block-image .alignright {
+    max-width: 50% !important;
+    text-align: center;
+
+    @media( max-width: 50rem ) {
+        max-width: 45% !important;
+    }
+
+    @media( max-width: 25rem ) {
+        display: block;
+        float: none !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        max-width: 90% !important;
+    }
+}
+
+.wp-block-image {
+
+    display: block;
+    margin: 0 0 ru( 1 );
+
+    img { width: 100%; }
+
+    .alignnone { max-width: 100% !important; }
+}
+
+.gallery-item figcaption,
+.wp-block-image figcaption {
+
+    background: $gray-200;
+    font-size: 90%;
+    text-align: center;
+    margin: 0 !important;
+    padding: ru( 0.25 ) ru( 0.5 );
+}

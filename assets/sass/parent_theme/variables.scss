@@ -1,0 +1,744 @@
+@use "sass:map";
+
+//
+//  GLOBAL
+//
+    // Transition time for animations (override background fade-in, etc.)
+    $bp_transition_time : 0.2s !default;
+
+//
+//  Inline SVG assets
+//  - Keep parent-owned UI chrome out of child theme asset paths.
+//
+$bp_aside_arrow_svg_mask : "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'%3E%3Cpolygon points='21.798 29.399 16.931 22.797 16.931 22.796 21.798 16.193 25.943 16.193 21.075 22.797 21.075 22.797 25.943 29.399'/%3E%3C/svg%3E" !default;
+$bp_aside_arrow_color    : #fff !default;
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//
+//  TYPOGRAPHY SYSTEM
+//
+
+    // Font-families
+    $bp_body_font_family             : $font-family-sans-serif !default;
+    $bp_h_font_family                : $font-family-sans-serif !default;
+
+    // Font-weights
+    $bp_body_font_weight             : $font-weight-normal !default;
+    $bp_h_large_font_weight          : $font-weight-semibold !default;
+    $bp_h_small_font_weight          : $font-weight-bold !default;
+    $bp_btns_font_weight             : $font-weight-semibold !default;
+    $bp_navbar_brand_font_weight     : $font-weight-semibold !default;
+
+    // h1-h6
+
+    // Introduce a tighter typographic lineheight for headings so they don't take up as much vertical
+    //    space; --baseline * $bp_header_lineheight_multiplier
+    $bp_header_lineheight_multiplier : 0.75 !default;
+
+    // Margin system - diminishes as heading # gets higher so small headings feel natural against the
+    //    content that they are describing
+    $bp_header_h1_margin             : ru( 1.5 ) 0 !default;
+    $bp_header_h2_margin             : ru( 1 ) 0 !default;
+    $bp_header_h3_margin             : ru( 1 ) 0 !default;
+    $bp_header_h4_margin             : ru( 1 ) 0 !default;
+    $bp_header_h5_margin             : ru( 0.75 ) 0 !default;
+    $bp_header_h6_margin             : ru( 0.75 ) 0 !default;
+
+    // Navbar
+    $bp_navbar_font_weight           : $font-weight-normal !default;
+
+    // Responsive typography breakpoints
+    // - Sets a new base line-height so that rhythm unit and font sizes scale to device
+    $bp_responsive_type_breakpoint_1 : 65em !default;
+    $bp_responsive_type_breakpoint_2 : 30em !default;
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//
+//  LAYOUT SYSTEM - CORE
+//
+
+    // Global
+
+        // Global wrap height
+        // - 100vh to be max viewport height w/scrollbars on content/asides
+        // - If 100vh used you will want to ensure "hash_compensate" class is removed from navbar
+        $bp_global_wrap_height     : 100vh !default;
+
+        // Top body padding (to account for navigation bar)
+        // - TODO: Investigate if this is needed?
+        // - NOTE: Important to ensure this has a unit even if zero since it's used for "calc()"!
+        $bp_body_top_padding       : 0px !default;
+
+        // Global wrap width maximum
+        // - Wraps entire website minus navbar for restricting full website width
+        $bp_global_wrap_width_max  : 100% !default;
+
+        // Border width
+        // - TODO: fix this so that ALL borders respect it
+        $bp_border_width           : 1px !default;
+
+        // Cols wrap width max/margin
+        $bp_cols_wrap_width_max    : 100% !default;
+        $bp_cols_wrap_margin       : 0 auto !default;
+
+        // Backdrop blur (used when asides fly out)
+        $bp_override_backdrop_blur : 3px !default;
+
+    // Navbar
+
+        // Navbar height
+        $bp_navbar_height                 : 3.75rem !default;
+
+        // Navbar brand image constraints
+        $bp_navbar_brand_image_max_height : 1.5rem !default;
+        $bp_navbar_brand_image_max_width  : 1.5rem !default;
+
+        // Navbar brand margin-right (between navbar .navbar-brand and navigation elements)
+        $bp_navbar_brand_margin_right     : ru( 0.25 ) !default;
+
+        // Navbar breakpoint (configured to be same as Bootstrap lg for fixing responsive element padding)
+        $bp_navbar_breakpoint             : map.get( $grid-breakpoints, 'lg' ) !default;
+
+    // Header
+
+        // Header description/logo constraints
+        $bp_header_description_logo_max_width  : 140px !default;
+        $bp_header_description_logo_max_height : 140px !default;
+
+        // Legacy header min-height variables are kept as the home hero defaults.
+        $bp_header_min_height_desktop          : 420px !default;
+        $bp_header_min_height_responsive_2     : 300px !default;
+
+        // Home vs. inner hero height fallbacks.
+        // - Runtime values are normally injected from config.php as CSS variables.
+        $bp_header_home_min_height_desktop       : $bp_header_min_height_desktop !default;
+        $bp_header_home_min_height_responsive_2  : $bp_header_min_height_responsive_2 !default;
+        $bp_header_inner_min_height_desktop      : 300px !default;
+        $bp_header_inner_min_height_responsive_2 : 220px !default;
+
+        $bp_header_padding                   : $bp_navbar_height 0 0 !default;
+        $bp_header_padding_responsive_1      : $bp_navbar_height 0 0 !default;
+        $bp_header_background_cover_position : 50% 65% !default;
+
+        $bp_header_text_size                 : 2rem !default;
+        $bp_header_font_weight               : $font-weight-semibold !default;
+        $bp_header_text_size_responsive_2    : 1.5rem !default;
+
+        $bp_header_breakpoint_1              : 1275px !default;
+        $bp_header_breakpoint_2              : 685px !default;
+
+    // Main content
+
+        // Main content padding
+        $bp_content_main_padding            : ru( 1 ) !default;
+
+        // Offset for the content to overlap the header
+        $bp_content_top_offset              : 0px !default;
+
+        // Max-width for content
+        $bp_content_max_width               : 1200px !default;
+        $bp_content_max_width_skinny        : 650px !default;
+
+        $bp_content_page_z_index            : 300 !default;
+
+        // Responsive content padding
+        $bp_content_main_padding_breakpoint : 685px !default;
+        $bp_content_main_padding_responsive : ru( 1 ) ru( 0.5 ) !default;
+
+
+    // Asides
+
+        // Aside z-index
+        $bp_asides_z_index                : 250 !default;
+
+        // Aside widths
+        $bp_aside_left_width_desktop      : 25% !default;
+        $bp_aside_right_width_desktop     : 25% !default;
+        $bp_aside_left_min_width_desktop  : 340px !default;
+        $bp_aside_right_min_width_desktop : 340px !default;
+        $bp_aside_left_max_width_desktop  : 420px !default;
+        $bp_aside_right_max_width_desktop : 420px !default;
+
+        // Aside paddings
+        $bp_aside_left_padding            : ru( 1 ) !default;
+        $bp_aside_right_padding           : ru( 1 ) !default;
+
+        // Collapse doubled padding between asides when configured for both asides on one side
+        // - Used when body class "bp_two_left", "bp_two_right" present
+        $bp_aside_collapse_grouped_padding : true !default;
+
+        // Responsive asides
+        // - Will show two icons for fly-out sidebar menus
+        $bp_aside_flyout_breakpoint      : 1275px !default;
+        $bp_aside_left_width_responsive  : 340px !default;
+        $bp_aside_right_width_responsive : 340px !default;
+
+
+    // Footer
+
+        $bp_footer_padding : ru( 1.5 ) ru( 1 ) !default;
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//
+//  LAYOUT SYSTEM - SITE COMPONENTS
+//
+
+    // Pagination
+
+        $bp_pagination_breakpoint_1              : 50rem !default;
+
+    // Gravatar
+    // - Gravatar in specific locations like post meta below
+
+        $bp_gravatar_border_radius               : 50% !default;
+        $bp_gravatar_size                        : 48px !default;
+
+    // Article summary
+
+        $bp_article_summary_thumb_side           : 'right' !default;
+        $bp_article_summary_breakpoint_1         : 1750px !default;
+        $bp_article_summary_breakpoint_2         : 685px !default;
+
+
+    // Breadcrumbs
+
+        $bp_breadcrumbs_padding                  : 0 0 ru( 0.5 ) !default;
+        $bp_breadcrumbs_margin                   : 0 0 ru( 0.9 ) !default;
+        $bp_breadcrumbs_delimiter_margin         : 0 ru( 0.125 ) !default;
+
+    // Post sticky
+
+        $bp_article_sticky_margin                : 0 0 ru( 2 ) !default;
+        $bp_article_sticky_padding               : ru( 1 ) !default;
+        $bp_article_sticky_meta_borders_enabled  : false !default;
+        $bp_article_sticky_breakpoint_1          : 685px !default;
+
+    // Post meta (author/time at bottom of post)
+
+        $bp_post_meta_gravatar_size              : $bp_gravatar_size !default;
+        $bp_post_meta_size_breakpoint_1          : 900px !default;
+        $bp_post_meta_summary_breakpoint_1       : 320px !default;
+        $bp_post_meta_single_breakpoint_1        : 450px !default;
+        $bp_post_meta_gravatar_size_responsive_1 : 40px !default;
+
+    // Post/page tools (social sharing and previous/next posts)
+
+        $bp_post_page_tools_breakpoint_1         : 685px !default;
+
+    // Post password
+
+        $bp_article_single_pass_form_max_width   : 500px !default;
+
+    // Comments
+
+        $bp_comment_gravatar_size_responsive_1   : 35px !default;
+        $bp_comment_breakpoint_1                 : 685px !default;
+
+    // Search page
+        $bp_search_page_form_max_width           : 450px !default;
+
+    // Widgets
+
+        // RSS
+        $bp_widget_rss_icon_size                 : 1.35rem !default;
+        $bp_widget_rss_icon_border_radius        : 0.25rem !default;
+        $bp_widget_rss_icon_svg_mask             : "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='black' d='M5.5 12a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m-3-8.5a1 1 0 0 1 1-1c5.523 0 10 4.477 10 10a1 1 0 1 1-2 0 8 8 0 0 0-8-8 1 1 0 0 1-1-1m0 4a1 1 0 0 1 1-1 6 6 0 0 1 6 6 1 1 0 1 1-2 0 4 4 0 0 0-4-4 1 1 0 0 1-1-1'/%3E%3C/svg%3E" !default;
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//
+//  LAYOUT SYSTEM - MEDIA
+//
+
+    // MEJS
+    $bp_media_player_margin                      : 0 0 ru( 1 ) !default;
+    $bp_media_player_border_radius               : $border-radius !default;
+
+    // Gallery captions
+    $bp_media_gallery_caption_padding            : ru( 0.25 ) ru( 0.5 ) !default;
+    $bp_media_gallery_caption_margin             : 0 !default;
+    $bp_media_gallery_caption_font_size          : 90% !default;
+    $bp_media_gallery_caption_line_height        : 1.35 !default;
+    $bp_media_gallery_caption_text_align         : center !default;
+    $bp_media_gallery_caption_background_image   : none !default;
+    $bp_media_gallery_caption_box_shadow         : none !default;
+
+    // Lightbox
+    $bp_media_lightbox_content_padding           : 0 !default;
+    $bp_media_lightbox_caption_padding           : 0 !default;
+    $bp_media_lightbox_caption_margin            : ru( 0.5 ) auto 0 !default;
+    $bp_media_lightbox_caption_max_width         : 72rem !default;
+
+    // Lightbox gallery thumbs
+    $bp_media_lightbox_thumb_bar_padding_x       : 8px !default;
+    $bp_media_lightbox_thumb_bar_padding_y       : 8px !default;
+    $bp_media_lightbox_thumb_viewport_padding_x  : 0 !default;
+    $bp_media_lightbox_thumb_viewport_padding_y  : 0 !default;
+    $bp_media_lightbox_thumb_width               : 96px !default;
+    $bp_media_lightbox_thumb_height              : 64px !default;
+    $bp_media_lightbox_thumb_gap                 : 6px !default;
+    $bp_media_lightbox_thumb_border_radius       : $border-radius-sm !default;
+    $bp_media_lightbox_thumb_opacity             : 0.72 !default;
+    $bp_media_lightbox_thumb_hover_opacity       : 0.92 !default;
+    $bp_media_lightbox_thumb_active_opacity      : 1 !default;
+    $bp_media_lightbox_thumb_img_fit             : contain !default;
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//
+//  COLOR SYSTEM - CORE
+//
+
+    // Global
+
+        // Light
+        $bp_body_bg_color_light                : #ffffff !default;
+        $bp_body_color_light                   : #000000 !default;
+        $bp_theme_borders_color_light          : #999999 !default;
+        $bp_hr_border_color_light              : $bp_theme_borders_color_light !default;
+
+        // Dark
+        $bp_body_bg_color_dark                 : #000000 !default;
+        $bp_body_color_dark                    : #ffffff !default;
+        $bp_theme_borders_color_dark           : #575757 !default;
+        $bp_hr_border_color_dark               : $bp_theme_borders_color_dark !default;
+
+    // Main content
+    // - Light is pure-white.
+    // - Dark is nearly black; full black content feels off so we use a slightly lighter
+    //   variant which doesn't make content feel like it's "floating in a void".
+
+        // Light
+        $bp_content_page_bg_color_light        : #ffffff !default;
+
+        // Dark
+        $bp_content_page_bg_color_dark         : #111111 !default;
+
+    // Links
+
+        // Light
+        $bp_link_color_light                   : #1668c9 !default;
+        $bp_link_hover_color_light             : #2185ff !default;
+        $bp_link_hover_bg_color_light          : rgba( $bp_link_color_light, 0.05 ) !default;
+        $bp_link_focus_outline_color_light     : rgba( $bp_link_color_light, 0.45 ) !default;
+
+        // Dark
+        $bp_link_color_dark                    : #aec9e8 !default;
+        $bp_link_hover_color_dark              : #85b5ed !default;
+        $bp_link_hover_bg_color_dark           : rgba( $bp_link_color_dark, 0.10 ) !default;
+        $bp_link_focus_outline_color_dark      : rgba( $bp_link_color_dark, 0.45 ) !default;
+
+    // Links - neutral versions
+    // - Links that are grayscale at rest but still have colored hover states.
+
+        // Light
+        $bp_neutral_link_color_light           : $bp_body_color_light !default;
+        $bp_neutral_link_hover_color_light     : $bp_link_color_light !default;
+
+        // Dark
+        $bp_neutral_link_color_dark            : $bp_body_color_dark !default;
+        $bp_neutral_link_hover_color_dark      : $bp_link_color_dark !default;
+
+    // Buttons and grayscale controls
+
+        // Light
+        $bp_button_color_light                 : #1f1f1f !default;
+        $bp_button_hover_color_light           : #000000 !default;
+        $bp_button_bg_color_light              : #d4d4d4 !default;
+        $bp_button_hover_bg_color_light        : #b5b5b5 !default;
+        $bp_button_border_color_light          : $bp_button_bg_color_light !default;
+        $bp_button_hover_border_color_light    : $bp_button_hover_bg_color_light !default;
+
+        // Dark
+        $bp_button_color_dark                  : #d1d1d1 !default;
+        $bp_button_hover_color_dark            : #ffffff !default;
+        $bp_button_bg_color_dark               : #4d4d4d !default;
+        $bp_button_hover_bg_color_dark         : #5c5c5c !default;
+        $bp_button_border_color_dark           : $bp_theme_borders_color_dark !default;
+        $bp_button_hover_border_color_dark     : $bp_button_hover_bg_color_dark !default;
+
+    // Forms and generic controls
+    // - Input background light is pure-white.
+    // - Input background dark is nearly black; full black content feels off so we use a
+    //   slightly lighter variant which doesn't make content feel like it's "floating in a void".
+
+        // Light
+        $bp_input_color_light                  : $bp_body_color_light !default;
+        $bp_input_bg_color_light               : $bp_body_bg_color_light !default;
+        $bp_input_border_color_light           : $bp_theme_borders_color_light !default;
+        $bp_input_disabled_bg_color_light      : #adadad !default;
+        $bp_input_placeholder_color_light      : #5e5e5e !default;
+
+        // Dark
+        $bp_input_color_dark                   : $bp_body_color_dark !default;
+        $bp_input_bg_color_dark                : #171717 !default;
+        $bp_input_border_color_dark            : $bp_theme_borders_color_dark !default;
+        $bp_input_disabled_bg_color_dark       : #403f3f !default;
+        $bp_input_placeholder_color_dark       : #707070 !default;
+
+    // Typographic elements
+
+        // Light
+        $bp_blockquote_bg_color_light          : #f8f9fa !default;
+
+        // Dark
+        $bp_blockquote_bg_color_dark           : #454545 !default;
+
+    // Navbar
+
+        // Light
+        $bp_navbar_bg_color_light                  : #f5f5f5 !default;
+        $bp_navbar_border_color_light              : $bp_theme_borders_color_light !default;
+        $bp_navbar_dropdown_bg_color_light         : $bp_navbar_bg_color_light !default;
+        $bp_navbar_link_color_light                : $bp_neutral_link_color_light !default;
+        $bp_navbar_link_hover_color_light          : $bp_neutral_link_hover_color_light !default;
+        $bp_navbar_dropdown_link_color_light       : $bp_navbar_link_color_light !default;
+        $bp_navbar_dropdown_link_hover_color_light : $bp_navbar_link_hover_color_light !default;
+
+        // Dark
+        $bp_navbar_bg_color_dark                   : #1f1f1f !default;
+        $bp_navbar_border_color_dark               : $bp_theme_borders_color_dark !default;
+        $bp_navbar_dropdown_bg_color_dark          : $bp_navbar_bg_color_dark !default;
+        $bp_navbar_link_color_dark                 : $bp_neutral_link_color_dark !default;
+        $bp_navbar_link_hover_color_dark           : $bp_neutral_link_hover_color_dark !default;
+        $bp_navbar_dropdown_link_color_dark        : $bp_navbar_link_color_dark !default;
+        $bp_navbar_dropdown_link_hover_color_dark  : $bp_navbar_link_hover_color_dark !default;
+
+    // Header
+
+        // Light
+        $bp_header_bg_color_light              : #212529 !default;
+        $bp_header_bg_light                    : $bp_header_bg_color_light !default;
+        $bp_header_text_color_light            : #ffffff !default;
+        $bp_header_filter_color_light          : linear-gradient( to bottom, rgba( 0,0,0,0.1 ), rgba( 0,0,0,0.6 ) ) !default;
+
+        // Dark
+        $bp_header_bg_color_dark               : $bp_header_bg_color_light !default;
+        $bp_header_bg_dark                     : $bp_header_bg_color_dark !default;
+        $bp_header_text_color_dark             : $bp_header_text_color_light !default;
+        $bp_header_filter_color_dark           : $bp_header_filter_color_light !default;
+
+    // Asides
+
+        // Light
+        $bp_aside_bg_color_light               : #f5f5f5 !default;
+
+        // Dark
+        $bp_aside_bg_color_dark                : #1f1f1f !default;
+
+    // Footer
+
+        // Light
+        $bp_footer_bg_color_light              : transparent !default;
+        $bp_footer_text_color_light            : #adb5bd !default;
+        $bp_footer_border_top_light            : none !default;
+        $bp_footer_link_color_light            : $bp_neutral_link_color_light !default;
+        $bp_footer_link_hover_color_light      : $bp_neutral_link_hover_color_light !default;
+
+        // Dark
+        $bp_footer_bg_color_dark               : #151515 !default;
+        $bp_footer_text_color_dark             : $bp_body_color_dark !default;
+        $bp_footer_border_top_dark             : $bp_footer_border_top_light !default;
+        $bp_footer_link_color_dark             : $bp_neutral_link_color_dark !default;
+        $bp_footer_link_hover_color_dark       : $bp_neutral_link_hover_color_dark !default;
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//
+//  COLOR SYSTEM - SITE COMPONENTS
+//
+
+    // Pagination
+    // - Pagination links are UI controls, but still need explicit link states.
+
+        // Light
+        $bp_pagination_link_color_light                         : $bp_link_color_light !default;
+        $bp_pagination_link_border_color_light                  : $bp_theme_borders_color_light !default;
+        $bp_pagination_link_hover_bg_color_light                : $bp_link_hover_bg_color_light !default;
+        $bp_pagination_link_hover_border_color_light            : $bp_link_hover_color_light !default;
+        $bp_pagination_link_hover_color_light                   : $bp_link_hover_color_light !default;
+        $bp_pagination_link_focus_outline_color_light           : $bp_link_focus_outline_color_light !default;
+        $bp_pagination_link_active_bg_color_light               : $bp_link_color_light !default;
+        $bp_pagination_link_active_border_color_light           : $bp_link_color_light !default;
+        $bp_pagination_link_active_color_light                  : #ffffff !default;
+        $bp_pagination_link_active_hover_border_color_light     : $bp_pagination_link_hover_border_color_light !default;
+        $bp_pagination_link_active_hover_color_light            : $bp_pagination_link_active_color_light !default;
+        $bp_pagination_link_disabled_bg_color_light             : transparent !default;
+        $bp_pagination_link_disabled_border_color_light         : #dee2e6 !default;
+        $bp_pagination_link_disabled_color_light                : #6c757d !default;
+
+        // Dark
+        $bp_pagination_link_color_dark                          : $bp_neutral_link_color_dark !default;
+        $bp_pagination_link_border_color_dark                   : $bp_theme_borders_color_dark !default;
+        $bp_pagination_link_hover_bg_color_dark                 : $bp_link_hover_bg_color_dark !default;
+        $bp_pagination_link_hover_border_color_dark             : $bp_link_hover_color_dark !default;
+        $bp_pagination_link_hover_color_dark                    : $bp_link_hover_color_dark !default;
+        $bp_pagination_link_focus_outline_color_dark            : $bp_link_focus_outline_color_dark !default;
+        $bp_pagination_link_active_bg_color_dark                : rgba( 255,255,255,0.12 ) !default;
+        $bp_pagination_link_active_border_color_dark            : $bp_theme_borders_color_dark !default;
+        $bp_pagination_link_active_color_dark                   : $bp_neutral_link_color_dark !default;
+        $bp_pagination_link_active_hover_border_color_dark      : $bp_pagination_link_hover_border_color_dark !default;
+        $bp_pagination_link_active_hover_color_dark             : $bp_pagination_link_hover_color_dark !default;
+        $bp_pagination_link_disabled_bg_color_dark              : transparent !default;
+        $bp_pagination_link_disabled_border_color_dark          : $bp_theme_borders_color_dark !default;
+        $bp_pagination_link_disabled_color_dark                 : rgba( 255,255,255,0.45 ) !default;
+
+    // Gravatar
+
+        // Light
+        $bp_gravatar_border_color_light                         : #adb5bd !default;
+
+        // Dark
+        $bp_gravatar_border_color_dark                          : #adb5bd !default;
+
+    // Post/page headers and title links
+
+        // Light
+        $bp_post_header_link_color_light                        : $bp_body_color_light !default;
+        $bp_post_header_link_hover_color_light                  : $bp_link_hover_color_light !default;
+
+        // Dark
+        $bp_post_header_link_color_dark                         : $bp_body_color_dark !default;
+        $bp_post_header_link_hover_color_dark                   : $bp_link_hover_color_dark !default;
+
+    // Article summary
+
+        // Light
+        $bp_article_summary_heading_link_color_light            : $bp_post_header_link_color_light !default;
+        $bp_article_summary_heading_link_hover_color_light      : $bp_post_header_link_hover_color_light !default;
+        $bp_article_summary_read_more_link_color_light          : $bp_link_color_light !default;
+        $bp_article_summary_read_more_link_hover_color_light    : $bp_link_hover_color_light !default;
+
+        // Dark
+        $bp_article_summary_heading_link_color_dark             : $bp_post_header_link_color_dark !default;
+        $bp_article_summary_heading_link_hover_color_dark       : $bp_post_header_link_hover_color_dark !default;
+        $bp_article_summary_read_more_link_color_dark           : $bp_link_color_dark !default;
+        $bp_article_summary_read_more_link_hover_color_dark     : $bp_link_hover_color_dark !default;
+
+    // Breadcrumbs
+    // - Boilerplate-specific, non-Bootstrap.
+
+        // Light
+        $bp_breadcrumbs_bg_light                                : transparent !default;
+        $bp_breadcrumbs_text_color_light                        : #495057 !default;
+        $bp_breadcrumbs_crumb_color_light                       : #495057 !default;
+        $bp_breadcrumbs_current_color_light                     : $bp_body_color_light !default;
+        $bp_breadcrumbs_border_bottom_light                     : $bp_border_width solid $bp_theme_borders_color_light !default;
+        $bp_breadcrumbs_link_color_light                        : $bp_link_color_light !default;
+        $bp_breadcrumbs_link_hover_color_light                  : $bp_link_hover_color_light !default;
+
+        // Dark
+        $bp_breadcrumbs_bg_dark                                 : transparent !default;
+        $bp_breadcrumbs_text_color_dark                         : rgba( 255,255,255,0.72 ) !default;
+        $bp_breadcrumbs_crumb_color_dark                        : rgba( 255,255,255,0.58 ) !default;
+        $bp_breadcrumbs_current_color_dark                      : $bp_body_color_dark !default;
+        $bp_breadcrumbs_border_bottom_dark                      : $bp_border_width solid $bp_theme_borders_color_dark !default;
+        $bp_breadcrumbs_link_color_dark                         : $bp_link_color_dark !default;
+        $bp_breadcrumbs_link_hover_color_dark                   : $bp_link_hover_color_dark !default;
+
+    // Post sticky
+
+        // Light
+        $bp_article_sticky_border_light                         : $bp_border_width solid $bp_theme_borders_color_light !default;
+        $bp_article_sticky_bg_color_light                       : #f8f9fa !default;
+
+        // Dark
+        $bp_article_sticky_border_dark                          : $bp_border_width solid $bp_theme_borders_color_dark !default;
+        $bp_article_sticky_bg_color_dark                        : #2a2a2a !default;
+
+    // Post meta
+
+        // Light
+        $bp_post_meta_date_color_light                          : #495057 !default;
+        $bp_post_meta_items_color_light                         : #495057 !default;
+        $bp_post_meta_link_color_light                          : $bp_link_color_light !default;
+        $bp_post_meta_link_hover_color_light                    : $bp_link_hover_color_light !default;
+
+        // Dark
+        $bp_post_meta_date_color_dark                           : #cccccc !default;
+        $bp_post_meta_items_color_dark                          : #cccccc !default;
+        $bp_post_meta_link_color_dark                           : $bp_link_color_dark !default;
+        $bp_post_meta_link_hover_color_dark                     : $bp_link_hover_color_dark !default;
+
+    // Post/page tools
+    // - Platform-specific social colors live in BP_SHARING_SERVICES in config.php.
+
+        // Light
+        $bp_post_prev_next_link_color_light                      : $bp_link_color_light !default;
+        $bp_post_prev_next_link_hover_color_light                : $bp_link_hover_color_light !default;
+        $bp_social_sharing_text_color_light                      : #495057 !default;
+
+        // Dark
+        $bp_post_prev_next_link_color_dark                       : $bp_link_color_dark !default;
+        $bp_post_prev_next_link_hover_color_dark                 : $bp_link_hover_color_dark !default;
+        $bp_social_sharing_text_color_dark                       : #cccccc !default;
+
+    // Post password
+
+        // Light
+        $bp_article_single_pass_form_bg_color_light              : #f8f9fa !default;
+
+        // Dark
+        $bp_article_single_pass_form_bg_color_dark               : #272727 !default;
+
+    // Comments
+
+        // Light
+        $bp_comment_form_bg_color_light                          : #f8f9fa !default;
+        $bp_comment_meta_bg_color_light                          : #f8f9fa !default;
+        $bp_comment_post_author_color_light                      : #ffffff !default;
+        $bp_comment_time_color_light                             : #6c757d !default;
+        $bp_comment_time_hover_color_light                       : $bp_link_hover_color_light !default;
+        $bp_comment_active_color_light                           : $bp_link_color_light !default;
+        $bp_comment_hover_border_color_light                     : tint-color( $bp_link_color_light, 30% ) !default;
+        $bp_comment_author_link_color_light                      : $bp_link_color_light !default;
+        $bp_comment_author_link_hover_color_light                : $bp_link_hover_color_light !default;
+
+        // Dark
+        $bp_comment_form_bg_color_dark                           : #272727 !default;
+        $bp_comment_meta_bg_color_dark                           : #272727 !default;
+        $bp_comment_post_author_color_dark                       : #000000 !default;
+        $bp_comment_time_color_dark                              : #cccccc !default;
+        $bp_comment_time_hover_color_dark                        : $bp_link_hover_color_dark !default;
+        $bp_comment_active_color_dark                            : $bp_link_color_dark !default;
+        $bp_comment_hover_border_color_dark                      : $bp_comment_active_color_dark !default;
+        $bp_comment_author_link_color_dark                       : $bp_link_color_dark !default;
+        $bp_comment_author_link_hover_color_dark                 : $bp_link_hover_color_dark !default;
+
+    // Widgets
+    // - Widget text-link colors live in the link system above; calendar controls
+    //   are grayscale buttons and remain configured with the widget surfaces.
+
+        // Light
+        $bp_widget_link_color_light                              : $bp_neutral_link_color_light !default;
+        $bp_widget_link_hover_color_light                        : $bp_neutral_link_hover_color_light !default;
+        $bp_widget_heading_link_color_light                      : $bp_widget_link_color_light !default;
+        $bp_widget_heading_link_hover_color_light                : $bp_widget_link_hover_color_light !default;
+
+        $bp_widget_calendar_link_color_light                     : $bp_link_color_light !default;
+        $bp_widget_calendar_link_hover_color_light               : $bp_link_hover_color_light !default;
+        $bp_widget_calendar_border_color_light                   : #ced4da !default;
+        $bp_widget_calendar_th_bg_color_light                    : #dee2e6 !default;
+        $bp_widget_calendar_td_bg_color_light                    : #ffffff !default;
+        $bp_widget_calendar_pad_bg_color_light                   : #e9ecef !default;
+        $bp_widget_calendar_off_color_light                      : #e9ecef !default;
+        $bp_widget_calendar_btn_bg_color_light                   : $bp_button_bg_color_light !default;
+        $bp_widget_calendar_btn_border_color_light               : $bp_button_border_color_light !default;
+        $bp_widget_calendar_btn_color_light                      : $bp_button_color_light !default;
+        $bp_widget_calendar_btn_hover_bg_color_light             : $bp_button_hover_bg_color_light !default;
+        $bp_widget_calendar_btn_hover_border_color_light         : $bp_button_hover_border_color_light !default;
+        $bp_widget_calendar_btn_hover_color_light                : $bp_button_hover_color_light !default;
+
+        // Dark
+        $bp_widget_link_color_dark                               : $bp_neutral_link_color_dark !default;
+        $bp_widget_link_hover_color_dark                         : $bp_neutral_link_hover_color_dark !default;
+        $bp_widget_heading_link_color_dark                       : $bp_widget_link_color_dark !default;
+        $bp_widget_heading_link_hover_color_dark                 : $bp_widget_link_hover_color_dark !default;
+
+        $bp_widget_calendar_link_color_dark                      : $bp_link_color_dark !default;
+        $bp_widget_calendar_link_hover_color_dark                : $bp_link_hover_color_dark !default;
+        $bp_widget_calendar_border_color_dark                    : $bp_theme_borders_color_dark !default;
+        $bp_widget_calendar_th_bg_color_dark                     : $bp_blockquote_bg_color_dark !default;
+        $bp_widget_calendar_td_bg_color_dark                     : $bp_content_page_bg_color_dark !default;
+        $bp_widget_calendar_pad_bg_color_dark                    : $bp_aside_bg_color_dark !default;
+        $bp_widget_calendar_off_color_dark                       : rgba( 255,255,255,0.28 ) !default;
+        $bp_widget_calendar_btn_bg_color_dark                    : $bp_button_bg_color_dark !default;
+        $bp_widget_calendar_btn_border_color_dark                : $bp_button_border_color_dark !default;
+        $bp_widget_calendar_btn_color_dark                       : $bp_button_color_dark !default;
+        $bp_widget_calendar_btn_hover_bg_color_dark              : $bp_button_hover_bg_color_dark !default;
+        $bp_widget_calendar_btn_hover_border_color_dark          : $bp_button_hover_border_color_dark !default;
+        $bp_widget_calendar_btn_hover_color_dark                 : $bp_button_hover_color_dark !default;
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//
+//  COLOR SYSTEM - MEDIA
+//
+
+    // MEJS
+
+        // Light
+        $bp_media_player_border_color_light                      : $bp_theme_borders_color_light !default;
+        $bp_media_player_bg_color_light                          : rgba( 0,0,0,0.04 ) !default;
+
+        // Dark
+        $bp_media_player_border_color_dark                       : $bp_theme_borders_color_dark !default;
+        $bp_media_player_bg_color_dark                           : rgba( 255,255,255,0.04 ) !default;
+
+    // Gallery captions
+
+        // Light
+        $bp_media_gallery_caption_bg_color_light                 : #d6d6d6 !default;
+        $bp_media_gallery_caption_color_light                    : $bp_body_color_light !default;
+        $bp_media_gallery_caption_border_color_light             : $bp_theme_borders_color_light !default;
+
+        // Dark
+        $bp_media_gallery_caption_bg_color_dark                  : #363636 !default;
+        $bp_media_gallery_caption_color_dark                     : $bp_body_color_dark !default;
+        $bp_media_gallery_caption_border_color_dark              : $bp_theme_borders_color_dark !default;
+
+    // Lightbox
+    // - Fancybox is an always-dark surface, but exposes explicit link tokens for both modes.
+
+        // Light
+        $bp_media_lightbox_link_color_light                      : $bp_link_color_dark !default;
+        $bp_media_lightbox_link_hover_color_light                : $bp_link_hover_color_dark !default;
+
+        // Dark
+        $bp_media_lightbox_link_color_dark                       : $bp_link_color_dark !default;
+        $bp_media_lightbox_link_hover_color_dark                 : $bp_link_hover_color_dark !default;
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//
+//  COLOR SYSTEM - LIGHT/DARK AGNOSTIC
+//  - RSS stays the same and doesn't need complex light/dark.
+//  - The MEJS control bar and Fancybox lightbox are dark in both modes,
+//    so they resolve once here instead of in each color-mode mixin.
+//  - Print styles are always black on white.
+//
+
+    // Override layer (diminishes content when asides are flown out)
+    $bp_override_bg_color                          : rgba( 0,0,0,0.5 ) !default;
+
+    // Media player (mejs)
+    $bp_media_player_controls_bg_color             : rgba( 0,0,0,0.5 ) !default;
+    $bp_media_player_controls_color                : #ffffff !default;
+    $bp_media_player_control_focus_outline_color   : rgba( 255,255,255,0.65 ) !default;
+
+    $bp_media_player_rail_bg_color                 : rgba( 255,255,255,0.28 ) !default;
+    $bp_media_player_rail_loaded_color             : rgba( 255,255,255,0.42 ) !default;
+    $bp_media_player_rail_current_color            : $bp_link_color_dark !default;
+
+    $bp_media_player_handle_bg_color               : rgba( 255,255,255,0.85 ) !default;
+    $bp_media_player_handle_border_color           : #ffffff !default;
+
+    // Fancybox lightbox
+    // - Always dark as-per lightbox expectations.
+    $bp_media_lightbox_link_color                  : $bp_link_color_dark !default;
+    $bp_media_lightbox_link_hover_color            : $bp_link_hover_color_dark !default;
+
+    $bp_media_lightbox_bg_color                    : rgba( 0,0,0,0.96 ) !default;
+    $bp_media_lightbox_content_bg_color            : transparent !default;
+    $bp_media_lightbox_caption_bg_color            : #030303 !default;
+    $bp_media_lightbox_caption_color               : #ffffff !default;
+    $bp_media_lightbox_caption_border_color        : #181818 !default;
+
+    $bp_media_lightbox_thumb_bar_bg_color          : rgba( 0,0,0,0.94 ) !default;
+    $bp_media_lightbox_thumb_bg_color              : #111111 !default;
+    $bp_media_lightbox_thumb_scrollbar_track_color : transparent !default;
+    $bp_media_lightbox_thumb_scrollbar_thumb_color : rgba( 255,255,255,0.25 ) !default;
+
+    // RSS Widget
+    $bp_widget_rss_icon_bg_color                   : #f26522 !default;
+    $bp_widget_rss_icon_bg_color_hover             : #f0763c !default;
+    $bp_widget_rss_icon_color                      : #ffffff !default;
+
+    // Print
+    $bp_print_text_color                           : #000000 !default;
+    $bp_print_heading_link_color                   : #000000 !default;
+    $bp_print_link_url_color                       : #5e5e5e !default;
+    $bp_print_link_color                           : #5e5e5e !default;

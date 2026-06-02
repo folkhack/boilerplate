@@ -1,0 +1,22 @@
+#comments-root {
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    ul.children {
+        list-style: none;
+        padding: 0;
+    }
+
+    li.comment > ul.children { padding: 0 ru( 0.5 ) ru( 0.5 ); }
+}
+
+
+@media( max-width: $bp_comment_breakpoint_1 ) {
+
+    #comments-root {
+
+        li > ul.children { padding: 0 ru( 0.25 ) ru( 0.25 ); }
+    }
+}

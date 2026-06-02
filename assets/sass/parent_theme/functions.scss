@@ -1,0 +1,13 @@
+//
+//  Setup rhythm unit function
+//  - Shorthand for the ru( x ) function seen throughout the SASS
+//  - Uses CSS3 variables/calc to return a measurement value related to the var( --baseline ) unit
+//    used for responsive typography/gutters
+//
+@function ru( $multiplier: 1 ) {
+
+    @return calc( var( --baseline ) * #{$multiplier}rem );
+
+    // @return calc( 1.25 * #{$multiplier}rem );
+    // @return $multiplier * 1rem;
+}

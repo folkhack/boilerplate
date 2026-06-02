@@ -1,0 +1,114 @@
+//
+//  Sticky post
+//
+article.sticky {
+
+    background: var( --bp-article-sticky-bg-color );
+    margin: $bp_article_sticky_margin;
+    padding: $bp_article_sticky_padding;
+    border-bottom: var( --bp-article-sticky-border );
+
+    // Disable post meta border/padding for sticky
+    @if $bp_article_sticky_meta_borders_enabled == false {
+
+        .post_meta {
+            border: none;
+            padding: 0;
+        }
+    }
+}
+
+@media( max-width: $bp_article_sticky_breakpoint_1 ) {
+
+    article.sticky {
+
+        border-top: var( --bp-article-sticky-border );
+        .summary_text { margin: 0 0 ru( 0.5 ); }
+    }
+}
+
+//
+//  Pagination
+//
+#paginate_wrap_desktop,
+#paginate_wrap_mobile {
+
+    margin: 0 0 ru( 1 );
+
+    ul { margin: 0; }
+}
+
+#paginate_wrap_mobile {
+    display: none;
+
+    & > ul { margin: 10px -10px; }
+}
+
+//
+//  Pagination colors
+//  - Keep page links transparent so they do not render white blocks in dark mode.
+//  - Match navbar-style interaction: neutral by default, blue on hover/focus.
+//
+#paginate_wrap_desktop,
+#paginate_wrap_mobile,
+#post_pagination {
+
+    .page-item { position: relative; }
+
+    .page-link {
+        background: transparent;
+        border-color: var( --bp-pagination-link-border-color );
+        color: var( --bp-pagination-link-color );
+        font-weight: $font-weight-bold;
+        position: relative;
+        z-index: 1;
+        transition: background-color $bp_transition_time,
+                    border-color $bp_transition_time,
+                    color $bp_transition_time,
+                    box-shadow $bp_transition_time;
+    }
+
+    .page-link:hover,
+    .page-link:focus {
+        background: var( --bp-pagination-link-hover-bg-color );
+        border-color: var( --bp-pagination-link-hover-border-color );
+        color: var( --bp-pagination-link-hover-color );
+        box-shadow: 0 0 0 $bp_border_width var( --bp-pagination-link-hover-border-color );
+        z-index: 3;
+    }
+
+    .page-link:focus-visible {
+        outline: 2px solid var( --bp-pagination-link-focus-outline-color );
+        outline-offset: 2px;
+    }
+
+    .page-item.active .page-link {
+        background: var( --bp-pagination-link-active-bg-color );
+        border-color: var( --bp-pagination-link-active-border-color );
+        color: var( --bp-pagination-link-active-color );
+        z-index: 2;
+    }
+
+    .page-item.active .page-link:hover,
+    .page-item.active .page-link:focus {
+        border-color: var( --bp-pagination-link-active-hover-border-color );
+        color: var( --bp-pagination-link-active-hover-color );
+        box-shadow: 0 0 0 $bp_border_width var( --bp-pagination-link-active-hover-border-color );
+        z-index: 4;
+    }
+
+    .page-item.disabled .page-link,
+    .page-link.disabled {
+        background: var( --bp-pagination-link-disabled-bg-color );
+        border-color: var( --bp-pagination-link-disabled-border-color );
+        color: var( --bp-pagination-link-disabled-color );
+        opacity: var( --bp-pagination-link-disabled-opacity );
+        z-index: 0;
+    }
+}
+
+@media ( max-width: $bp_pagination_breakpoint_1 ) {
+
+    #paginate_wrap_desktop { display: none; }
+    #paginate_wrap_mobile { display: block; }
+}

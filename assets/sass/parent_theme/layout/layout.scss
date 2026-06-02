@@ -1,0 +1,331 @@
+//
+//  General layout
+//
+
+body, html { min-height: 100vh; }
+
+body {
+    display: flex;
+    justify-content: center;
+}
+
+body,
+div.bp_global_wrap,
+div.bp_cols_wrap,
+div.bp_cols,
+div.bp_page,
+main.bp_content,
+aside.bp_left,
+aside.bp_right {
+
+    // https://stackoverflow.com/a/38224283
+    min-width: 0;
+}
+
+
+div.bp_global_wrap {
+    display: -ms-flexbox;
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 $bp_global_wrap_width_max;
+    min-height: $bp_global_wrap_height;
+}
+
+// Fixed/non-fixed width
+div.bp_cols_wrap {
+    -ms-flex: 1;
+    flex: 1;
+    display: -ms-flexbox;
+    display: flex;
+    width: 100%;
+    max-width: $bp_cols_wrap_width_max;
+    margin: $bp_cols_wrap_margin;
+}
+
+div.bp_page {
+    background: var( --bp-content-page-bg-color );
+    flex: 1;
+    margin-top: $bp_content_top_offset;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    z-index: $bp_content_page_z_index;
+}
+
+main.bp_content {
+    flex: 1;
+    align-self: flex-start;
+    width: 100%;
+}
+
+div.the_content {
+    padding: $bp_content_main_padding;
+    max-width: $bp_content_max_width;
+    margin: 0 auto;
+}
+
+aside.bp_left,
+aside.bp_right {
+    background: var( --bp-aside-bg-color );
+    z-index: $bp_asides_z_index;
+}
+
+aside.bp_left {
+    padding: $bp_aside_left_padding;
+    -ms-flex-order: -2;
+    order: -2;
+    -ms-flex: 0 0 $bp_aside_left_width_desktop;
+    flex: 0 0 $bp_aside_left_width_desktop;
+    min-width: $bp_aside_left_min_width_desktop;
+    max-width: $bp_aside_left_max_width_desktop;
+}
+
+aside.bp_right {
+    padding: $bp_aside_right_padding;
+    -ms-flex-order: 2;
+    order: 2;
+    -ms-flex: 0 0 $bp_aside_right_width_desktop;
+    flex: 0 0 $bp_aside_right_width_desktop;
+    min-width: $bp_aside_right_min_width_desktop;
+    max-width: $bp_aside_right_max_width_desktop;
+}
+
+body.bp_two_left aside.bp_right {
+    -ms-flex-order: -1;
+    order: -1;
+
+    @if $bp_aside_collapse_grouped_padding == true {
+
+        margin-left: ru( -1 );
+    }
+}
+
+body.bp_two_right aside.bp_left {
+    -ms-flex-order: 1;
+    order: 1;
+
+    @if $bp_aside_collapse_grouped_padding == true {
+
+        margin-right: ru( -1 );
+    }
+}
+
+// Setup all box-sizing for asides, etc. to be border-box
+//   + add base padding based off of rhythm unit
+div.bp_page,
+aside.bp_left,
+aside.bp_right {
+    box-sizing: border-box;
+    min-height: 100%;
+    overflow: auto;
+}
+
+// Fixes height error in IE11 where certain div.bp_page heights close to container
+//    height would cause width to be incorrect
+// - https://craigsimpson.scot/code/ie10-ie11-specific-media-query
+@media screen and ( -ms-high-contrast: active ), ( -ms-high-contrast: none ) {
+
+    div.bp_page { overflow-y: auto; }
+}
+
+#bp_aside_override {
+    visibility: hidden;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    background: var( --bp-override-bg-color );
+    transition: background $bp_transition_time;
+    backdrop-filter: blur( $bp_override_backdrop_blur );
+}
+
+//
+//  Responsive asides
+//
+
+// Hide all off-screen aside controls by default
+#bp_left_icon,
+#bp_left_chk,
+#bp_right_icon,
+#bp_right_chk {
+    display: none;
+}
+
+@media screen and ( max-width: $bp_aside_flyout_breakpoint ) {
+
+    div.bp_global_wrap {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    div.bp_page { margin-top: 0; }
+
+    div.the_content { padding: ru( 1 ) ru( 1 ) ru( 7 ); }
+
+    // Setup the responsive asides
+    // - Set height to 100% of viewport
+    // - Overflow-y scrolls independent from content
+    // - Position fixed to document
+    // - Transition for animation length
+    aside.bp_left,
+    aside.bp_right {
+        height: 100vh;
+        overflow-y: auto;
+        z-index: 5000;
+        position: fixed;
+        top: 0;
+        transition: left $bp_transition_time, right $bp_transition_time;
+        padding: ru( 1 );
+        max-width: 100% !important;
+        min-width: auto;
+    }
+
+    // Setup widths and move asides off to the left and right of the viewport to hide them off screen
+    aside.bp_left {
+        left: -$bp_aside_left_width_responsive !important;
+        width: $bp_aside_left_width_responsive !important;
+    }
+
+    aside.bp_right {
+        right: -$bp_aside_right_width_responsive !important;
+        width: $bp_aside_right_width_responsive !important;
+    }
+
+    // Ensure left/right control icon label shown + set pointer cursor for clickable element
+    #bp_left_icon,
+    #bp_left_chk,
+    #bp_right_icon,
+    #bp_right_chk {
+        display: block;
+        cursor: pointer;
+    }
+
+    // Move the parent checkboxes off screen
+    #bp_left_chk,
+    #bp_right_chk {
+        position: absolute;
+        left: -99999px;
+    }
+
+    // Position the control icon (aside/content) + ::before child of the checkbox (arrow)
+    #bp_left_icon,
+    #bp_left_chk::before,
+    #bp_right_icon,
+    #bp_right_chk::before {
+        height: 45px; // Use px units so responsive type doesn't screw with placement!
+        position: fixed;
+        bottom: 100px;
+        margin-top: -22px;
+    }
+
+    #bp_left_icon { left: -22px; }
+    #bp_left_chk::before { left: -12px; }
+    #bp_right_icon { right: -22px; }
+    #bp_right_chk::before { right: -12px; }
+
+    // Setup the icon label controls
+    #bp_left_icon,
+    #bp_right_icon {
+        z-index: 5500;
+        margin: 0;
+        opacity: 0.3;
+        width: 50px; // Use px units so responsive type doesn't screw with placement!
+        background: #000;
+        border-top-left-radius: 50%;
+        border-bottom-left-radius: 50%;
+        border-top-right-radius: 50%;
+        border-bottom-right-radius: 50%;
+    }
+
+
+    // Setup the checkbox arrows
+    // - Uses an inline SVG mask so child themes do not need to carry parent UI assets.
+    #bp_left_chk::before,
+    #bp_right_chk::before {
+        content: '';
+        display: block;
+        background-color: $bp_aside_arrow_color;
+        width: 45px; // Use px units so responsive type doesn't screw with placement!
+        z-index: 5505;
+        transition: transform $bp_transition_time, filter $bp_transition_time;
+
+        -webkit-mask-image: url( "#{$bp_aside_arrow_svg_mask}" );
+        -webkit-mask-position: center;
+        -webkit-mask-repeat: no-repeat;
+        -webkit-mask-size: contain;
+
+        mask-image: url( "#{$bp_aside_arrow_svg_mask}" );
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+    }
+
+    // Set the "checked"/"unchecked" versions of the checkbox arrows by adding/removing the
+    //    transform + filter (inverse for left/right)
+    #bp_left_chk::before,
+    #bp_right_chk:checked::before {
+        transform: scaleX( -1 );
+        filter: FlipH;
+    }
+
+    #bp_left_chk:checked::before,
+    #bp_right_chk::before {
+        transform: scaleX( 1 );
+        filter: none;
+    }
+
+    // Set the sibling asides position to be within the viewport when control checkbox clicked
+    #bp_left_chk:checked + aside.bp_left { left: 0 !important; }
+    #bp_right_chk:checked + aside.bp_right { right: 0 !important; }
+
+    // Ensure there's enough room at bottom of aside for overlayed controls to not conflict
+    //    with content via padding-bottom (needs CSS specificity of checked sibling)
+    #bp_left_chk:checked + aside.bp_left,
+    #bp_right_chk:checked + aside.bp_right {
+        padding-bottom: 5em;
+    }
+
+    // Add an override layer/body interaction override class
+    //    that is disabled by default
+    body.bp_aside_override {
+        height: 100%;
+        overflow: hidden;
+
+        #bp_aside_override {
+            z-index: 3000;
+            visibility: visible;
+        }
+    }
+}
+
+//
+//  Content padding breakpoint
+//
+@media( max-width: $bp_content_main_padding_breakpoint ) {
+
+    div.the_content {
+        padding: $bp_content_main_padding_responsive;
+    }
+}
+
+//
+//  Additional utility classes
+//
+main.bp_content.no_padding,
+div.the_content.no_padding {
+
+    padding: 0;
+
+    // Avoid Bootstrap row/column overflow when padding is intentionally removed.
+    overflow: hidden;
+}
+
+div.the_content.no_max_width { max-width: 100%; }
+div.the_content.skinny { max-width: $bp_content_max_width_skinny; }
+
+div.the_content.full_height {
+    height: calc( 100vh - #{$bp_navbar_height} );
+    min-height: calc( 100vh - #{$bp_navbar_height} );
+}

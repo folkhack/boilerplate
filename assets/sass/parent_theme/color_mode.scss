@@ -1,0 +1,489 @@
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//
+//  LIGHT
+//
+@mixin bp_color_mode_vars_light {
+
+    color-scheme : light;
+
+    /////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    //
+    //  COLOR SYSTEM - CORE
+    //
+
+    // Global
+
+    --bp-body-bg-color                              : #{$bp_body_bg_color_light};
+    --bp-body-color                                 : #{$bp_body_color_light};
+    --bp-theme-border-color                         : #{$bp_theme_borders_color_light};
+    --bp-theme-border                               : #{$bp_border_width} solid var( --bp-theme-border-color );
+    --bp-hr-border-color                            : #{$bp_hr_border_color_light};
+    --bs-border-color                               : var( --bp-theme-border-color );
+
+    // Main content
+
+    --bp-content-page-bg-color                      : #{$bp_content_page_bg_color_light};
+
+    // Links
+
+    --bp-link-color                                 : #{$bp_link_color_light};
+    --bp-link-hover-color                           : #{$bp_link_hover_color_light};
+    --bp-link-hover-bg-color                        : #{$bp_link_hover_bg_color_light};
+    --bp-neutral-link-color                         : #{$bp_neutral_link_color_light};
+
+    // Buttons and grayscale controls
+
+    --bp-button-bg-color                            : #{$bp_button_bg_color_light};
+    --bp-button-border-color                        : #{$bp_button_border_color_light};
+    --bp-button-color                               : #{$bp_button_color_light};
+    --bp-button-hover-bg-color                      : #{$bp_button_hover_bg_color_light};
+    --bp-button-hover-border-color                  : #{$bp_button_hover_border_color_light};
+    --bp-button-hover-color                         : #{$bp_button_hover_color_light};
+
+    // Forms and generic controls
+
+    --bp-input-bg-color                             : #{$bp_input_bg_color_light};
+    --bp-input-border-color                         : #{$bp_input_border_color_light};
+    --bp-input-color                                : #{$bp_input_color_light};
+    --bp-input-disabled-bg-color                    : #{$bp_input_disabled_bg_color_light};
+    --bp-input-placeholder-color                    : #{$bp_input_placeholder_color_light};
+
+    // Typographic elements
+
+    --bp-blockquote-bg-color                        : #{$bp_blockquote_bg_color_light};
+
+    // Navbar
+
+    --bp-navbar-bg-color                            : #{$bp_navbar_bg_color_light};
+    --bp-navbar-border-color                        : #{$bp_navbar_border_color_light};
+    --bp-navbar-link-color                          : #{$bp_navbar_link_color_light};
+    --bp-navbar-link-hover-color                    : #{$bp_navbar_link_hover_color_light};
+    --bp-navbar-dropdown-bg-color                   : #{$bp_navbar_dropdown_bg_color_light};
+    --bp-navbar-dropdown-link-color                 : #{$bp_navbar_dropdown_link_color_light};
+    --bp-navbar-dropdown-link-hover-color           : #{$bp_navbar_dropdown_link_hover_color_light};
+
+    // Header
+
+    --bp-header-bg                                  : #{$bp_header_bg_light};
+    --bp-header-filter-color                        : #{$bp_header_filter_color_light};
+    --bp-header-text-color                          : #{$bp_header_text_color_light};
+
+    // Asides
+
+    --bp-aside-bg-color                             : #{$bp_aside_bg_color_light};
+
+    // Footer
+
+    --bp-footer-bg-color                            : #{$bp_footer_bg_color_light};
+    --bp-footer-text-color                          : #{$bp_footer_text_color_light};
+    --bp-footer-border-top                          : #{$bp_footer_border_top_light};
+    --bp-footer-link-color                          : #{$bp_footer_link_color_light};
+    --bp-footer-link-hover-color                    : #{$bp_footer_link_hover_color_light};
+
+    /////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    //
+    //  COLOR SYSTEM - SITE COMPONENTS
+    //
+
+    // Pagination
+
+    --bp-pagination-link-color                      : #{$bp_pagination_link_color_light};
+    --bp-pagination-link-border-color               : #{$bp_pagination_link_border_color_light};
+    --bp-pagination-link-hover-bg-color             : #{$bp_pagination_link_hover_bg_color_light};
+    --bp-pagination-link-hover-border-color         : #{$bp_pagination_link_hover_border_color_light};
+    --bp-pagination-link-hover-color                : #{$bp_pagination_link_hover_color_light};
+    --bp-pagination-link-focus-outline-color        : #{$bp_pagination_link_focus_outline_color_light};
+    --bp-pagination-link-active-bg-color            : #{$bp_pagination_link_active_bg_color_light};
+    --bp-pagination-link-active-border-color        : #{$bp_pagination_link_active_border_color_light};
+    --bp-pagination-link-active-color               : #{$bp_pagination_link_active_color_light};
+    --bp-pagination-link-active-hover-border-color  : #{$bp_pagination_link_active_hover_border_color_light};
+    --bp-pagination-link-active-hover-color         : #{$bp_pagination_link_active_hover_color_light};
+    --bp-pagination-link-disabled-bg-color          : #{$bp_pagination_link_disabled_bg_color_light};
+    --bp-pagination-link-disabled-border-color      : #{$bp_pagination_link_disabled_border_color_light};
+    --bp-pagination-link-disabled-color             : #{$bp_pagination_link_disabled_color_light};
+    --bp-pagination-link-disabled-opacity           : 0.6;
+
+    // Gravatar
+
+    --bp-gravatar-border-color                      : #{$bp_gravatar_border_color_light};
+
+    // Post/page headers and title links
+
+    --bp-post-header-link-color                     : #{$bp_post_header_link_color_light};
+    --bp-post-header-link-hover-color               : #{$bp_post_header_link_hover_color_light};
+
+    // Article summary
+
+    --bp-article-summary-heading-link-color         : #{$bp_article_summary_heading_link_color_light};
+    --bp-article-summary-heading-link-hover-color   : #{$bp_article_summary_heading_link_hover_color_light};
+    --bp-article-summary-read-more-link-color       : #{$bp_article_summary_read_more_link_color_light};
+    --bp-article-summary-read-more-link-hover-color : #{$bp_article_summary_read_more_link_hover_color_light};
+
+    // Breadcrumbs
+
+    --bp-breadcrumbs-bg-color                       : #{$bp_breadcrumbs_bg_light};
+    --bp-breadcrumbs-text-color                     : #{$bp_breadcrumbs_text_color_light};
+    --bp-breadcrumbs-crumb-color                    : #{$bp_breadcrumbs_crumb_color_light};
+    --bp-breadcrumbs-current-color                  : #{$bp_breadcrumbs_current_color_light};
+    --bp-breadcrumbs-border-bottom                  : #{$bp_breadcrumbs_border_bottom_light};
+    --bp-breadcrumbs-link-color                     : #{$bp_breadcrumbs_link_color_light};
+    --bp-breadcrumbs-link-hover-color               : #{$bp_breadcrumbs_link_hover_color_light};
+
+    // Post sticky
+
+    --bp-article-sticky-bg-color                    : #{$bp_article_sticky_bg_color_light};
+    --bp-article-sticky-border                      : #{$bp_article_sticky_border_light};
+
+    // Post meta
+
+    --bp-post-meta-link-color                       : #{$bp_post_meta_link_color_light};
+    --bp-post-meta-link-hover-color                 : #{$bp_post_meta_link_hover_color_light};
+    --bp-post-meta-date-color                       : #{$bp_post_meta_date_color_light};
+    --bp-post-meta-items-color                      : #{$bp_post_meta_items_color_light};
+
+    // Post/page tools
+
+    --bp-post-prev-next-link-color                  : #{$bp_post_prev_next_link_color_light};
+    --bp-post-prev-next-link-hover-color            : #{$bp_post_prev_next_link_hover_color_light};
+    --bp-social-sharing-text-color                  : #{$bp_social_sharing_text_color_light};
+
+    // Post password
+
+    --bp-article-single-pass-form-bg-color          : #{$bp_article_single_pass_form_bg_color_light};
+
+    // Comments
+
+    --bp-comment-active-color                       : #{$bp_comment_active_color_light};
+    --bp-comment-hover-border-color                 : #{$bp_comment_hover_border_color_light};
+    --bp-comment-author-link-color                  : #{$bp_comment_author_link_color_light};
+    --bp-comment-author-link-hover-color            : #{$bp_comment_author_link_hover_color_light};
+    --bp-comment-time-color                         : #{$bp_comment_time_color_light};
+    --bp-comment-time-hover-color                   : #{$bp_comment_time_hover_color_light};
+    --bp-comment-form-bg-color                      : #{$bp_comment_form_bg_color_light};
+    --bp-comment-meta-bg-color                      : #{$bp_comment_meta_bg_color_light};
+    --bp-comment-post-author-color                  : #{$bp_comment_post_author_color_light};
+
+    // Widgets
+
+    --bp-widget-link-color                      : #{$bp_widget_link_color_light};
+    --bp-widget-link-hover-color                : #{$bp_widget_link_hover_color_light};
+    --bp-widget-heading-link-color              : #{$bp_widget_calendar_link_color_light};
+    --bp-widget-heading-link-hover-color        : #{$bp_widget_calendar_link_hover_color_light};
+
+    --bp-widget-calendar-link-color             : #{$bp_widget_calendar_link_color_light};
+    --bp-widget-calendar-link-hover-color       : #{$bp_widget_calendar_link_hover_color_light};
+    --bp-widget-calendar-border-color           : #{$bp_widget_calendar_border_color_light};
+    --bp-widget-calendar-th-bg-color            : #{$bp_widget_calendar_th_bg_color_light};
+    --bp-widget-calendar-td-bg-color            : #{$bp_widget_calendar_td_bg_color_light};
+    --bp-widget-calendar-pad-bg-color           : #{$bp_widget_calendar_pad_bg_color_light};
+    --bp-widget-calendar-off-color              : #{$bp_widget_calendar_off_color_light};
+    --bp-widget-calendar-btn-bg-color           : #{$bp_widget_calendar_btn_bg_color_light};
+    --bp-widget-calendar-btn-border-color       : #{$bp_widget_calendar_btn_border_color_light};
+    --bp-widget-calendar-btn-color              : #{$bp_widget_calendar_btn_color_light};
+    --bp-widget-calendar-btn-hover-bg-color     : #{$bp_widget_calendar_btn_hover_bg_color_light};
+    --bp-widget-calendar-btn-hover-border-color : #{$bp_widget_calendar_btn_hover_border_color_light};
+    --bp-widget-calendar-btn-hover-color        : #{$bp_widget_calendar_btn_hover_color_light};
+
+    /////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    //
+    //  COLOR SYSTEM - MEDIA
+    //
+
+    // MEJS
+
+    --bp-media-player-bg-color                      : #{$bp_media_player_bg_color_light};
+    --bp-media-player-border-color                  : #{$bp_media_player_border_color_light};
+
+    // Gallery captions
+
+    --bp-media-gallery-caption-bg-color             : #{$bp_media_gallery_caption_bg_color_light};
+    --bp-media-gallery-caption-color                : #{$bp_media_gallery_caption_color_light};
+    --bp-media-gallery-caption-border-color         : #{$bp_media_gallery_caption_border_color_light};
+
+}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//
+//  DARK
+//
+@mixin bp_color_mode_vars_dark {
+
+    color-scheme : dark;
+
+    /////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    //
+    //  COLOR SYSTEM - CORE
+    //
+
+    // Global
+
+    --bp-body-bg-color                              : #{$bp_body_bg_color_dark};
+    --bp-body-color                                 : #{$bp_body_color_dark};
+    --bp-theme-border-color                         : #{$bp_theme_borders_color_dark};
+    --bp-theme-border                               : #{$bp_border_width} solid var( --bp-theme-border-color );
+    --bp-hr-border-color                            : #{$bp_hr_border_color_dark};
+    --bs-border-color                               : var( --bp-theme-border-color );
+
+    // Main content
+
+    --bp-content-page-bg-color                      : #{$bp_content_page_bg_color_dark};
+
+    // Links
+
+    --bp-link-color                                 : #{$bp_link_color_dark};
+    --bp-link-hover-color                           : #{$bp_link_hover_color_dark};
+    --bp-link-hover-bg-color                        : #{$bp_link_hover_bg_color_dark};
+    --bp-neutral-link-color                         : #{$bp_neutral_link_color_dark};
+
+    // Buttons and grayscale controls
+
+    --bp-button-bg-color                            : #{$bp_button_bg_color_dark};
+    --bp-button-border-color                        : #{$bp_button_border_color_dark};
+    --bp-button-color                               : #{$bp_button_color_dark};
+    --bp-button-hover-bg-color                      : #{$bp_button_hover_bg_color_dark};
+    --bp-button-hover-border-color                  : #{$bp_button_hover_border_color_dark};
+    --bp-button-hover-color                         : #{$bp_button_hover_color_dark};
+
+    // Forms and generic controls
+
+    --bp-input-bg-color                             : #{$bp_input_bg_color_dark};
+    --bp-input-border-color                         : #{$bp_input_border_color_dark};
+    --bp-input-color                                : #{$bp_input_color_dark};
+    --bp-input-disabled-bg-color                    : #{$bp_input_disabled_bg_color_dark};
+    --bp-input-placeholder-color                    : #{$bp_input_placeholder_color_dark};
+
+    // Typographic elements
+
+    --bp-blockquote-bg-color                        : #{$bp_blockquote_bg_color_dark};
+
+    // Navbar
+
+    --bp-navbar-bg-color                            : #{$bp_navbar_bg_color_dark};
+    --bp-navbar-border-color                        : #{$bp_navbar_border_color_dark};
+    --bp-navbar-link-color                          : #{$bp_navbar_link_color_dark};
+    --bp-navbar-link-hover-color                    : #{$bp_navbar_link_hover_color_dark};
+    --bp-navbar-dropdown-bg-color                   : #{$bp_navbar_dropdown_bg_color_dark};
+    --bp-navbar-dropdown-link-color                 : #{$bp_navbar_dropdown_link_color_dark};
+    --bp-navbar-dropdown-link-hover-color           : #{$bp_navbar_dropdown_link_hover_color_dark};
+
+    // Header
+
+    --bp-header-bg                                  : #{$bp_header_bg_dark};
+    --bp-header-filter-color                        : #{$bp_header_filter_color_dark};
+    --bp-header-text-color                          : #{$bp_header_text_color_dark};
+
+    // Asides
+
+    --bp-aside-bg-color                             : #{$bp_aside_bg_color_dark};
+
+    // Footer
+
+    --bp-footer-bg-color                            : #{$bp_footer_bg_color_dark};
+    --bp-footer-text-color                          : #{$bp_footer_text_color_dark};
+    --bp-footer-border-top                          : #{$bp_footer_border_top_dark};
+    --bp-footer-link-color                          : #{$bp_footer_link_color_dark};
+    --bp-footer-link-hover-color                    : #{$bp_footer_link_hover_color_dark};
+
+    /////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    //
+    //  COLOR SYSTEM - SITE COMPONENTS
+    //
+
+    // Pagination
+
+    --bp-pagination-link-color                      : #{$bp_pagination_link_color_dark};
+    --bp-pagination-link-border-color               : #{$bp_pagination_link_border_color_dark};
+    --bp-pagination-link-hover-bg-color             : #{$bp_pagination_link_hover_bg_color_dark};
+    --bp-pagination-link-hover-border-color         : #{$bp_pagination_link_hover_border_color_dark};
+    --bp-pagination-link-hover-color                : #{$bp_pagination_link_hover_color_dark};
+    --bp-pagination-link-focus-outline-color        : #{$bp_pagination_link_focus_outline_color_dark};
+    --bp-pagination-link-active-bg-color            : #{$bp_pagination_link_active_bg_color_dark};
+    --bp-pagination-link-active-border-color        : #{$bp_pagination_link_active_border_color_dark};
+    --bp-pagination-link-active-color               : #{$bp_pagination_link_active_color_dark};
+    --bp-pagination-link-active-hover-border-color  : #{$bp_pagination_link_active_hover_border_color_dark};
+    --bp-pagination-link-active-hover-color         : #{$bp_pagination_link_active_hover_color_dark};
+    --bp-pagination-link-disabled-bg-color          : #{$bp_pagination_link_disabled_bg_color_dark};
+    --bp-pagination-link-disabled-border-color      : #{$bp_pagination_link_disabled_border_color_dark};
+    --bp-pagination-link-disabled-color             : #{$bp_pagination_link_disabled_color_dark};
+    --bp-pagination-link-disabled-opacity           : 1;
+
+    // Gravatar
+
+    --bp-gravatar-border-color                      : #{$bp_gravatar_border_color_dark};
+
+    // Post/page headers and title links
+
+    --bp-post-header-link-color                     : #{$bp_post_header_link_color_dark};
+    --bp-post-header-link-hover-color               : #{$bp_post_header_link_hover_color_dark};
+
+    // Article summary
+
+    --bp-article-summary-heading-link-color         : #{$bp_article_summary_heading_link_color_dark};
+    --bp-article-summary-heading-link-hover-color   : #{$bp_article_summary_heading_link_hover_color_dark};
+    --bp-article-summary-read-more-link-color       : #{$bp_article_summary_read_more_link_color_dark};
+    --bp-article-summary-read-more-link-hover-color : #{$bp_article_summary_read_more_link_hover_color_dark};
+
+    // Breadcrumbs
+
+    --bp-breadcrumbs-bg-color                       : #{$bp_breadcrumbs_bg_dark};
+    --bp-breadcrumbs-text-color                     : #{$bp_breadcrumbs_text_color_dark};
+    --bp-breadcrumbs-crumb-color                    : #{$bp_breadcrumbs_crumb_color_dark};
+    --bp-breadcrumbs-current-color                  : #{$bp_breadcrumbs_current_color_dark};
+    --bp-breadcrumbs-border-bottom                  : #{$bp_breadcrumbs_border_bottom_dark};
+    --bp-breadcrumbs-link-color                     : #{$bp_breadcrumbs_link_color_dark};
+    --bp-breadcrumbs-link-hover-color               : #{$bp_breadcrumbs_link_hover_color_dark};
+
+    // Post sticky
+
+    --bp-article-sticky-bg-color                    : #{$bp_article_sticky_bg_color_dark};
+    --bp-article-sticky-border                      : #{$bp_article_sticky_border_dark};
+
+    // Post meta
+
+    --bp-post-meta-link-color                       : #{$bp_post_meta_link_color_dark};
+    --bp-post-meta-link-hover-color                 : #{$bp_post_meta_link_hover_color_dark};
+    --bp-post-meta-date-color                       : #{$bp_post_meta_date_color_dark};
+    --bp-post-meta-items-color                      : #{$bp_post_meta_items_color_dark};
+
+    // Post/page tools
+
+    --bp-post-prev-next-link-color                  : #{$bp_post_prev_next_link_color_dark};
+    --bp-post-prev-next-link-hover-color            : #{$bp_post_prev_next_link_hover_color_dark};
+    --bp-social-sharing-text-color                  : #{$bp_social_sharing_text_color_dark};
+
+    // Post password
+
+    --bp-article-single-pass-form-bg-color          : #{$bp_article_single_pass_form_bg_color_dark};
+
+    // Comments
+
+    --bp-comment-active-color                       : #{$bp_comment_active_color_dark};
+    --bp-comment-hover-border-color                 : #{$bp_comment_hover_border_color_dark};
+    --bp-comment-author-link-color                  : #{$bp_comment_author_link_color_dark};
+    --bp-comment-author-link-hover-color            : #{$bp_comment_author_link_hover_color_dark};
+    --bp-comment-time-color                         : #{$bp_comment_time_color_dark};
+    --bp-comment-time-hover-color                   : #{$bp_comment_time_hover_color_dark};
+    --bp-comment-form-bg-color                      : #{$bp_comment_form_bg_color_dark};
+    --bp-comment-meta-bg-color                      : #{$bp_comment_meta_bg_color_dark};
+    --bp-comment-post-author-color                  : #{$bp_comment_post_author_color_dark};
+
+    // Widgets
+
+    --bp-widget-link-color                          : #{$bp_widget_link_color_dark};
+    --bp-widget-link-hover-color                    : #{$bp_widget_link_hover_color_dark};
+    --bp-widget-heading-link-color                  : #{$bp_widget_heading_link_color_dark};
+    --bp-widget-heading-link-hover-color            : #{$bp_widget_heading_link_hover_color_dark};
+
+    --bp-widget-calendar-link-color                 : #{$bp_widget_calendar_link_color_dark};
+    --bp-widget-calendar-link-hover-color           : #{$bp_widget_calendar_link_hover_color_dark};
+    --bp-widget-calendar-border-color               : #{$bp_widget_calendar_border_color_dark};
+    --bp-widget-calendar-th-bg-color                : #{$bp_widget_calendar_th_bg_color_dark};
+    --bp-widget-calendar-td-bg-color                : #{$bp_widget_calendar_td_bg_color_dark};
+    --bp-widget-calendar-pad-bg-color               : #{$bp_widget_calendar_pad_bg_color_dark};
+    --bp-widget-calendar-off-color                  : #{$bp_widget_calendar_off_color_dark};
+    --bp-widget-calendar-btn-bg-color               : #{$bp_widget_calendar_btn_bg_color_dark};
+    --bp-widget-calendar-btn-border-color           : #{$bp_widget_calendar_btn_border_color_dark};
+    --bp-widget-calendar-btn-color                  : #{$bp_widget_calendar_btn_color_dark};
+    --bp-widget-calendar-btn-hover-bg-color         : #{$bp_widget_calendar_btn_hover_bg_color_dark};
+    --bp-widget-calendar-btn-hover-border-color     : #{$bp_widget_calendar_btn_hover_border_color_dark};
+    --bp-widget-calendar-btn-hover-color            : #{$bp_widget_calendar_btn_hover_color_dark};
+
+    /////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    //
+    //  COLOR SYSTEM - MEDIA
+    //
+
+    // MEJS
+
+    --bp-media-player-bg-color                      : #{$bp_media_player_bg_color_dark};
+    --bp-media-player-border-color                  : #{$bp_media_player_border_color_dark};
+
+    // Gallery captions
+
+    --bp-media-gallery-caption-bg-color             : #{$bp_media_gallery_caption_bg_color_dark};
+    --bp-media-gallery-caption-color                : #{$bp_media_gallery_caption_color_dark};
+    --bp-media-gallery-caption-border-color         : #{$bp_media_gallery_caption_border_color_dark};
+
+}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//
+//  CSS DROP-IN
+//
+
+// Ran via mixins to keep SASS + CSS well organized and easy to understand.
+:root,
+html.bp_theme_light,
+html.bp_theme_resolved_light,
+html[data-bs-theme="light"],
+[data-bs-theme="light"] {
+    @include bp_color_mode_vars_light;
+}
+
+html.bp_theme_dark,
+html.bp_theme_resolved_dark,
+html[data-bs-theme="dark"],
+[data-bs-theme="dark"] {
+    @include bp_color_mode_vars_dark;
+}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//
+//  COLOR SYSTEM - LIGHT/DARK AGNOSTIC
+//
+
+:root {
+
+    // Override layer
+
+    --bp-override-bg-color                          : #{$bp_override_bg_color};
+
+    // Media player (mejs)
+
+    --bp-media-player-controls-bg-color             : #{$bp_media_player_controls_bg_color};
+    --bp-media-player-controls-color                : #{$bp_media_player_controls_color};
+    --bp-media-player-control-focus-outline-color   : #{$bp_media_player_control_focus_outline_color};
+    --bp-media-player-rail-bg-color                 : #{$bp_media_player_rail_bg_color};
+    --bp-media-player-rail-loaded-color             : #{$bp_media_player_rail_loaded_color};
+    --bp-media-player-rail-current-color            : #{$bp_media_player_rail_current_color};
+    --bp-media-player-handle-bg-color               : #{$bp_media_player_handle_bg_color};
+    --bp-media-player-handle-border-color           : #{$bp_media_player_handle_border_color};
+
+    // Fancybox lightbox
+
+    --bp-media-lightbox-bg-color                    : #{$bp_media_lightbox_bg_color};
+    --bp-media-lightbox-content-bg-color            : #{$bp_media_lightbox_content_bg_color};
+    --bp-media-lightbox-caption-bg-color            : #{$bp_media_lightbox_caption_bg_color};
+    --bp-media-lightbox-caption-color               : #{$bp_media_lightbox_caption_color};
+    --bp-media-lightbox-caption-border-color        : #{$bp_media_lightbox_caption_border_color};
+    --bp-media-lightbox-link-color                  : #{$bp_media_lightbox_link_color};
+    --bp-media-lightbox-link-hover-color            : #{$bp_media_lightbox_link_hover_color};
+    --bp-media-lightbox-thumb-bar-bg-color          : #{$bp_media_lightbox_thumb_bar_bg_color};
+    --bp-media-lightbox-thumb-bg-color              : #{$bp_media_lightbox_thumb_bg_color};
+    --bp-media-lightbox-thumb-scrollbar-track-color : #{$bp_media_lightbox_thumb_scrollbar_track_color};
+    --bp-media-lightbox-thumb-scrollbar-thumb-color : #{$bp_media_lightbox_thumb_scrollbar_thumb_color};
+
+    // RSS Widget
+
+    --bp-widget-rss-icon-bg-color                   : #{$bp_widget_rss_icon_bg_color};
+    --bp-widget-rss-icon-bg-hover-color             : #{$bp_widget_rss_icon_bg_color_hover};
+    --bp-widget-rss-icon-color                      : #{$bp_widget_rss_icon_color};
+
+    // Print
+
+    --bp-print-text-color                           : #{$bp_print_text_color};
+    --bp-print-link-color                           : #{$bp_print_link_color};
+    --bp-print-link-url-color                       : #{$bp_print_link_url_color};
+    --bp-print-heading-link-color                   : #{$bp_print_heading_link_color};
+
+}

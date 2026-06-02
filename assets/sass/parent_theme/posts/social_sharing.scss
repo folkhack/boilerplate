@@ -1,0 +1,81 @@
+//
+//  Social sharing
+//  - Platform identity (enabled state, icon, colors, hover colors, labels, and
+//    URL templates) lives in BP_SHARING_SERVICES in config.php.
+//  - Sass owns only layout, spacing, focus/hover mechanics, and responsive flow.
+//
+
+#social_sharing,
+.bp_social_sharing {
+
+    order: 1;
+    flex: none;
+    white-space: nowrap;
+    font-size: 0.9rem;
+    position: relative;
+    top: 2px;
+    text-align: center;
+
+    span.text {
+        color: var( --bp-social-sharing-text-color );
+        font-weight: $font-weight-normal;
+        display: inline-block;
+        padding: 0 ru( 0.25 );
+        text-transform: uppercase;
+    }
+
+    .bp_share_link,
+    .bp_share_link:visited {
+        align-items: center;
+        background: var( --bp-share-bg, var( --bp-button-bg-color ) );
+        border: $bp_border_width solid var( --bp-share-bg, var( --bp-button-border-color ) );
+        border-radius: 50%;
+        color: var( --bp-share-color, var( --bp-button-color ) );
+        display: inline-flex;
+        height: ru( 1 );
+        justify-content: center;
+        line-height: 1;
+        margin: 0 0.0625rem;
+        padding: 0;
+        position: relative;
+        top: -1px;
+        width: ru( 1 );
+        z-index: 50;
+    }
+
+    .bp_share_link:hover,
+    .bp_share_link:focus,
+    .bp_share_link:active {
+        background: var( --bp-share-hover-bg, var( --bp-share-bg, var( --bp-button-hover-bg-color ) ) );
+        border-color: var( --bp-share-hover-bg, var( --bp-share-bg, var( --bp-button-hover-border-color ) ) );
+        color: var( --bp-share-color, var( --bp-button-hover-color ) );
+        outline: none;
+    }
+
+    .bp_share_link:focus-visible {
+        box-shadow: 0 0 0 0.2rem var( --bp-link-hover-bg-color );
+    }
+
+    .bp_share_link[hidden] {
+        display: none !important;
+    }
+
+    .bp_share_link_copied {
+        transform: translateY( -1px );
+    }
+
+    .bp_share_link i {
+        display: block;
+        line-height: 1;
+    }
+}
+
+@media( max-width: $bp_post_page_tools_breakpoint_1 ) {
+
+    #social_sharing,
+    .bp_social_sharing {
+        order: 0;
+        margin-bottom: ru( 0.75 );
+        white-space: normal;
+    }
+}

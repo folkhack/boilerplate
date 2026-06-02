@@ -1,0 +1,21 @@
+#post_password {
+
+    h4 {
+        margin: 0 0 ru( 1 );
+        padding: 0 0 ru( .5 );
+        border-bottom: var( --bp-theme-border );
+        text-align: center;
+    }
+
+    background: var( --bp-article-single-pass-form-bg-color );
+    padding: ru( 1 );
+    margin: ru( 1 ) auto;
+    max-width: $bp_article_single_pass_form_max_width;
+}
+
+#post_pagination {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto;
+    margin: ru( 1 ) 0;
+}

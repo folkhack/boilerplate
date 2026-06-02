@@ -1,0 +1,136 @@
+li.comment {
+    border: var( --bp-theme-border );
+    margin: 0 0 ru( 0.5 );
+
+    &:hover { border-color: var( --bp-comment-hover-border-color ); }
+    &:last-of-type { margin: 0; }
+
+    &.replying {
+
+        border-color: var( --bp-comment-active-color );
+
+        & > ul.children { margin: ru( 0.5 ) 0 0; }
+
+        & > .comment_content .comment_reply_link {
+
+            .cancel { display: inline; }
+            .reply { display: none; }
+        }
+    }
+
+    &.bypostauthor {
+
+        .comment_author_link,
+        .comment_author_link a {
+            color: var( --bp-comment-active-color );
+            font-weight: $font-weight-bold;
+        }
+
+        .gravatar img { border-color: var( --bp-comment-active-color ); }
+    }
+}
+
+.comment_meta {
+
+    background: var( --bp-comment-meta-bg-color );
+    display: flex;
+    flex-direction: row;
+    border-bottom: var( --bp-theme-border );
+    width: 100%;
+    padding: ru( 0.35 ) ru( 0.5 ) ru( 0.35 ) ru( 0.35 );
+    align-items: center;
+
+    .gravatar {
+        flex: 0;
+        display: inline-block;
+    }
+
+    .comment_author_link {
+        display: block;
+        font-size: 1rem;
+        line-height: 1.4;
+
+        a,
+        a:visited { color: var( --bp-comment-author-link-color ); }
+
+        a:hover,
+        a:focus,
+        a:active { color: var( --bp-comment-author-link-hover-color ); }
+
+        .post_author_small { display: none; }
+    }
+
+    // Only shown when the commenter is the post author
+    .post_author_large {
+        background: var( --bp-comment-active-color );
+        color: var( --bp-comment-post-author-color );
+        display: inline-block;
+        font-size: 0.7rem;
+        font-weight: $font-weight-bolder;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        padding: 0.125rem 0.45rem;
+        position: relative;
+        top: -1px;
+        margin: 0 0 0 auto;
+    }
+
+    time {
+        display: block;
+        font-size: 0.9rem;
+
+        a,
+        a:visited { color: var( --bp-comment-time-color ); }
+
+        a:hover,
+        a:focus,
+        a:active { color: var( --bp-comment-time-hover-color ); }
+    }
+}
+
+.comment_content {
+    padding: ru( 0.75 ) ru( 0.5 );
+    *:last-child { margin-bottom: 0 !important; }
+}
+
+.comment_text {
+
+    margin: 0 0 ru( 0.5 );
+
+    &:last-child { margin-bottom: 0 !important; }
+
+    // Fix ul ul / ol ol / ol ul / ul ol margin bottom issue with comments
+    & > ul,
+    & > ol {
+        margin: 0 0 ru( 0.5 );
+        list-style: initial;
+    }
+}
+
+.comment_tools { font-size: 0.9rem; }
+
+.comment_reply_link {
+
+    .cancel { display: none; }
+    .reply { display: inline; }
+}
+
+@media( max-width: $bp_comment_breakpoint_1 ) {
+
+    .comment_meta {
+
+        .gravatar img {
+            width: $bp_comment_gravatar_size_responsive_1;
+            min-width: $bp_comment_gravatar_size_responsive_1;
+        }
+
+        .post_author_large { display: none; }
+
+        time { font-size: 0.8rem; }
+    }
+
+    .comment_author_link {
+        font-size: 0.85rem;
+        .post_author_small { display: inline; }
+    }
+}

@@ -1,0 +1,11 @@
+node_modules
+
+# Exclude build assets
+# - TODO: Re-enable this once formal CI/CD pipeline is in
+# dist/css
+# dist/js
+# dist/font
+
+# Exclude maps
+dist/css/*.map
+dist/js/*.map
