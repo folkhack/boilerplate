@@ -22,3 +22,22 @@
         }
     }
 }
+
+//
+//  Latest Comments Block Widget
+//
+.widget_container.widget_block.bp_widget_recent_comments .wp-block-latest-comments {
+
+    padding: 0;
+
+    .wp-block-latest-comments__comment {
+        clear: both;
+        line-height: 1.4;
+        margin: 0;
+        padding: ru( 0.5 ) 0;
+
+        &:not( :last-child ) {
+            border-bottom: var( --bp-theme-border );
+        }
+    }
+}

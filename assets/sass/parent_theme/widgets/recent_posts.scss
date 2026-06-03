@@ -29,5 +29,28 @@
     .post-date {
         display: inline-block;
         font-size: 0.8rem;
+        opacity: 0.7;
+    }
+}
+
+//
+//  Latest Posts Block Widget
+//
+.widget_container.widget_block.bp_widget_recent_entries .wp-block-latest-posts {
+
+    li {
+        clear: both;
+        line-height: 1.4;
+        padding: ru( 0.5 ) 0;
+
+        &:not( :last-child ) {
+            border-bottom: var( --bp-theme-border );
+        }
+    }
+
+    time {
+        display: inline-block;
+        font-size: 0.8rem;
+        opacity: 0.7;
     }
 }

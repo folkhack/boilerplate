@@ -86,3 +86,41 @@
         cite:before { content: " - "; }
     }
 }
+
+//
+//  RSS Block Widget
+//  - TODO: investigate all styling options; but keep simple for now since unpopular widget
+//
+.widget_container.widget_block.bp_widget_rss .wp-block-rss {
+
+    list-style: none;
+
+    li {
+        clear: both;
+        line-height: 1.4;
+        padding: ru( 0.5 ) 0;
+
+        &:not( :last-child ) {
+            border-bottom: var( --bp-theme-border );
+        }
+    }
+
+    .wp-block-rss__item-title {
+        display: block;
+        font-weight: $font-weight-normal;
+    }
+
+    .wp-block-rss__item-publish-date,
+    .wp-block-rss__item-author {
+        display: block;
+        font-size: 0.8rem;
+        line-height: 1.4;
+        opacity: 0.75;
+    }
+
+    .wp-block-rss__item-excerpt {
+        font-size: 0.9rem;
+        line-height: 1.5;
+        margin: ru( 0.35 ) 0 0;
+    }
+}

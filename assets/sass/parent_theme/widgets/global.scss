@@ -37,3 +37,58 @@ select[name="archive-dropdown"],
 select[name="cat"] {
     @extend .form-select;
 }
+
+//
+//  Block Widget Spacing Contract
+//  - Generic block widgets default to heading/widget-title spacing.
+//  - Only positively identified block-widget types get full widget spacing.
+//
+$bp_block_widget_heading_margin_bottom: ru( 0.5 ) !default;
+$bp_block_widget_margin_bottom: ru( 1.5 ) !default;
+
+.widget_container.widget_block {
+    margin-bottom: $bp_block_widget_heading_margin_bottom;
+}
+
+.widget_container.widget_block:is(
+    .bp_widget_archive,
+    .bp_widget_calendar,
+    .bp_widget_categories,
+    .bp_widget_recent_entries,
+    .bp_widget_recent_comments,
+    .bp_widget_pages,
+    .bp_widget_rss,
+    .bp_widget_search,
+    .bp_widget_tag_cloud,
+    .bp_widget_nav_menu,
+    .bp_widget_text,
+    .bp_widget_custom_html,
+    .bp_widget_media_image,
+    .bp_widget_media_gallery,
+    .bp_widget_media_audio,
+    .bp_widget_media_video,
+    .bp_widget_block_group,
+    .bp_widget_block_columns
+) {
+    margin: 0 0 ru( 1 );
+}
+
+//
+//  Block Widget Heading Normalization
+//
+
+.widget_container.widget_block {
+
+    :is( h1, h2, h3, h4, h5, h6, .wp-block-heading ) {
+        color: var( --bp-widget-heading-color );
+        font-size: $h5-font-size !important;
+        font-weight: $bp_h_small_font_weight;
+        line-height: $headings-line-height;
+        margin: 0 0 ru( 0.25 );
+    }
+
+    > *:last-child,
+    .wp-block-group > *:last-child {
+        margin-bottom: 0 !important;
+    }
+}

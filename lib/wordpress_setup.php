@@ -140,6 +140,12 @@ function _bp_after_setup_theme() {
     // Remove the REST API lines from the HTML Header
     remove_action( 'wp_head', 'rest_output_link_wp_head', 10 );
 
+    // Enable core block frontend styles
+    add_theme_support( 'wp-block-styles' );
+
+    // Allow wide/full block alignment where templates support it
+    add_theme_support( 'align-wide' );
+
     if( BP_OEMBEDS_ENABLED ) {
 
         // Enable responsive embed blocks.

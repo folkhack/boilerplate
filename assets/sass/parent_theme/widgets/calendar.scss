@@ -46,6 +46,7 @@
         background: var( --bp-widget-calendar-th-bg-color );
         text-align: center;
         text-transform: uppercase;
+        font-weight: $font-weight-bold;
     }
 
     td {
@@ -86,4 +87,19 @@ nav.wp-calendar-nav {
 
     .wp-calendar-nav-prev { float: left; }
     .wp-calendar-nav-next { float: right; }
+}
+
+//
+//  Calendar Block Widget
+//
+.widget_container.widget_block.bp_widget_calendar .wp-block-calendar {
+
+    // Fix colors (weird style.css bleeding through for blocks)
+    :where(table:not(.has-text-color)) { color: var( --bp-body-color ); }
+
+    th,
+    td {
+        padding: ru( 0.25 ) ru( 0.125 );
+        text-align: center;
+    }
 }

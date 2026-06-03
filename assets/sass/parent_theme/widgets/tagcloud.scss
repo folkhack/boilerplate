@@ -1,1 +1,11 @@
 .tagcloud .tag-link-count { opacity: 0.6; }
+
+//
+//  Tag Cloud Block Widget
+//
+.widget_container.widget_block.bp_widget_tag_cloud .wp-block-tag-cloud {
+
+    .tag-link-count {
+        opacity: 0.65;
+    }
+}
